@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Survey on Patient Safety – PSG</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --primary: #1a5fa8;
+    --primary-dark: #0e3d70;
+    --primary-light: #e8f1fb;
+    --accent: #2bb5a0;
+    --accent-light: #e6f7f5;
+    --green: #2e8b57;
+    --red-soft: #c0392b;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-400: #94a3b8;
+    --gray-500: #64748b;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1e293b;
+    --white: #ffffff;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', 'IBM Plex Sans Thai', sans-serif;
+    background: linear-gradient(135deg, #e8f1fb 0%, #f0f9f7 50%, #f8fafc 100%);
+    min-height: 100vh;
+    color: var(--gray-700);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--white);
+    border-bottom: 3px solid var(--primary);
+    padding: 0;
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .header-logo {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+  }
+  .header-title {
+    text-align: right;
+    flex: 1;
+  }
+  .header-title h1 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    line-height: 1.3;
+  }
+  .header-title p {
+    font-size: 0.78rem;
+    color: var(--gray-500);
+    font-weight: 400;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 10px 24px 14px;
+  }
+  .progress-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 0.82rem;
+    color: var(--gray-500);
+  }
+  .progress-step-label { font-weight: 600; color: var(--primary); }
+  .progress-bar-bg {
+    background: var(--gray-200);
+    border-radius: 99px;
+    height: 7px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* MAIN LAYOUT */
+  .survey-main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 32px 36px;
+    margin-bottom: 20px;
+    border: 1px solid var(--gray-200);
+    animation: fadeUp 0.35s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(16px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* INTRO CARD */
+  .intro-card {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: var(--white);
+    border: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .intro-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .intro-card h2 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .intro-card p {
+    font-size: 0.95rem;
+    opacity: 0.92;
+    line-height: 1.8;
+    margin-bottom: 0;
+  }
+  .definition-box {
+    background: rgba(255,255,255,0.12);
+    border-left: 4px solid rgba(255,255,255,0.5);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin-top: 20px;
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+  .definition-box strong { display: block; margin-bottom: 6px; font-size: 0.95rem; }
+
+  /* SECTION HEADER */
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .section-badge {
+    background: var(--primary);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+  }
+  .card-subtitle {
+    font-size: 0.88rem;
+    color: var(--gray-500);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  /* FORM FIELDS */
+  .field-group { margin-bottom: 24px; }
+  .field-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .field-label.required::after {
+    content: ' *';
+    color: var(--red-soft);
+  }
+  .field-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--gray-800);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: var(--gray-50);
+  }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26,95,168,0.12);
+    background: var(--white);
+  }
+  .field-input.invalid { border-color: var(--red-soft); }
+
+  /* RADIO GROUPS */
+  .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .radio-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.18s;
+    background: var(--gray-50);
+  }
+  .radio-option:hover { border-color: var(--primary); background: var(--primary-light); }
+  .radio-option input[type="radio"] { margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
+  .radio-option.selected { border-color: var(--primary); background: var(--primary-light); }
+  .radio-option span { font-size: 0.92rem; color: var(--gray-700); }
+
+  /* TWO-COL RADIO GRID (for job position) */
+  .radio-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media(max-width:640px) { .radio-grid-2 { grid-template-columns: 1fr; } }
+
+  /* LIKERT TABLE */
+  .likert-wrap { overflow-x: auto; margin-bottom: 8px; }
+  .likert-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.85rem;
+    min-width: 700px;
+  }
+  .likert-table thead tr th {
+    background: var(--primary);
+    color: var(--white);
+    font-weight: 600;
+    padding: 11px 10px;
+    text-align: center;
+    font-size: 0.8rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    white-space: nowrap;
+  }
+  .likert-table thead tr th:first-child {
+    text-align: left;
+    min-width: 260px;
+    border-radius: var(--radius-sm) 0 0 0;
+  }
+  .likert-table thead tr th:last-child { border-radius: 0 var(--radius-sm) 0 0; }
+  .likert-table tbody tr { transition: background 0.15s; }
+  .likert-table tbody tr:nth-child(even) { background: var(--gray-50); }
+  .likert-table tbody tr:hover { background: var(--primary-light); }
+  .likert-table tbody tr.invalid-row td:first-child { border-left: 3px solid var(--red-soft); }
+  .likert-table td {
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--gray-200);
+    vertical-align: middle;
+    text-align: center;
+  }
+  .likert-table td:first-child {
+    text-align: left;
+    color: var(--gray-700);
+    font-weight: 400;
+    font-size: 0.88rem;
+    padding-left: 14px;
+  }
+  .likert-table td input[type="radio"] { accent-color: var(--primary); width: 17px; height: 17px; cursor: pointer; }
+
+  /* SECTION E */
+  .rating-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-top: 8px;
+  }
+  @media(max-width:500px) { .rating-grid { grid-template-columns: 1fr 1fr; } }
+  .rating-card {
+    border: 2px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 16px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--gray-600);
+    background: var(--gray-50);
+    position: relative;
+  }
+  .rating-card input { position: absolute; opacity:0; }
+  .rating-card:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+  .rating-card.selected { border-color: var(--primary); background: var(--primary); color: var(--white); }
+  .rating-emoji { font-size: 1.6rem; margin-bottom: 6px; }
+
+  /* D3 SPECIAL */
+  .d3-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .d3-option {
+    flex: 1 1 120px;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 11px 12px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--gray-600);
+    background: var(--gray-50);
+    transition: all 0.18s;
+    position: relative;
+  }
+  .d3-option input { position: absolute; opacity: 0; }
+  .d3-option:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .d3-option.selected { border-color: var(--accent); background: var(--accent); color: var(--white); }
+
+  /* TEXTAREA */
+  .survey-textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 14px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--gray-800);
+    resize: vertical;
+    background: var(--gray-50);
+    transition: border-color 0.2s;
+  }
+  .survey-textarea:focus { outline: none; border-color: var(--primary); background: var(--white); }
+
+  /* NAVIGATION BUTTONS */
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), #2180cc);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(26,95,168,0.25);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(26,95,168,0.35); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-secondary {
+    background: var(--white);
+    color: var(--primary);
+    border: 2px solid var(--primary);
+  }
+  .btn-secondary:hover { background: var(--primary-light); }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--green), #3dab72);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(46,139,87,0.3);
+    font-size: 1rem;
+    padding: 14px 36px;
+  }
+  .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(46,139,87,0.4); }
+  .btn-export {
+    background: linear-gradient(135deg, #1d6fa5, var(--accent));
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(43,181,160,0.25);
+  }
+
+  /* THANK YOU */
+  .thankyou-card {
+    text-align: center;
+    padding: 56px 36px;
+    border: none;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: var(--white);
+  }
+  .thankyou-icon { font-size: 4rem; margin-bottom: 20px; }
+  .thankyou-card h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 12px; }
+  .thankyou-card p { opacity: 0.9; font-size: 1rem; line-height: 1.8; max-width: 500px; margin: 0 auto 28px; }
+
+  /* ERROR */
+  .error-msg {
+    color: var(--red-soft);
+    font-size: 0.82rem;
+    margin-top: 4px;
+    display: none;
+  }
+  .show-error .error-msg { display: block; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--gray-200); margin: 20px 0; }
+
+  /* HIDDEN */
+  .step-panel { display: none; }
+  .step-panel.active { display: block; }
+
+  /* RESPONSIVE */
+  @media(max-width: 640px) {
+    .card { padding: 22px 18px; }
+    .header-inner { padding: 12px 16px; }
+    .header-logo { height: 36px; }
+    .header-title h1 { font-size: 0.85rem; }
+    .btn { padding: 11px 20px; font-size: 0.9rem; }
+    .survey-main { padding: 20px 10px 60px; }
+  }
+
+  .badge-count {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 99px;
+    padding: 2px 9px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-left: 6px;
+  }
+
+  .info-note {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 0.87rem;
+    color: var(--gray-700);
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAwADAAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCACMA2ADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9U6KKKACiiigAooooAKKKKACiiigAopM4oBBoAWikzRmgBaKTNGRQAtFNLcHHJ9K+aov2t7rS/H+saDregLHa2d01uktpIWfg9WycHj0rpo4ariLqkr2OTEYqlhUnVdkz6XorF8KeKdP8YaRFqWmytLayEqC6lSCOoINa0txFAuZZEjHqzYrBxafK1qbxqRnFTi9GSUVXtNRtb9Ga2uI51VtpMbBgD6cVPuHrSaa0ZaaauhaKKKQwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAopM0hbBoAdRTQ2e1OoAhuZ0tonlkbbGilmJ7Ada89sv2gPAt1NNHJrcVn5ZI3XSmNWx6E9a9CuoY7iF4pRujkUqw9Qa+Dfi94JGgeJdU07ZhY5WaPggbDyMevX9K9XAYalinKM3Z9D5/NMbWwLhOCTi9GfaGi/Evwp4i3f2b4i0672fe2XC8frXRq6yKGVgynkEHg1+W/gz4Nar8T/HFroWnedBFI+65uY8gQxg8sSP0r9OfD2jJ4d0Ow02KR5o7SBIFeU5ZgoAyT+FPMMFSwcoqE7t9DswGLli6fO42NHOOtZuteJNL8OQrPqd/BYxMQqtO4XJq5eCVraQQFRNtOzf93d2zXwV8QIfH9x4yuJ/G63O9XZbclSLfYG42Y4x096xweFWKm05WSJzDGvBU+eMbt/cffEM8dxEkkTiSNwGVlOQR2Ir5j1D9mHVtb+Lur6rNNFb6HeXBuTMHBkOeqhex9694+GUjz+AdCd0KM1omR6cV1G2op16mEnNU3voXUw9PMKMHVWmj/AyfDfhrT/CelxafpsKwW6D7o6k9yT3Ncd8bPAd9448MAabMyX9mTLFBuwsx/un39K9HK9+9Jtz35rnhVnCp7S+p0VMNTq0XQatG1jy39nrwVq3gzwXKutqYb+8nM7QE58odAM16mOtAXFLjAoq1HWqOpLqXQoxw9KNKGyFoqC5vILNN9xNHAmcbpHCjP1NMttTs71ylvdQTuOSscisQPwNZHQWqKQGloAKKKTNAC0VQvtd07S3C3moWtox6CedUP6mnWOtWGqZ+xXttd46+RMr4/I0AXaKTNLQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFJS0hoAaxx7eua8G+MvxzvtA1h9G0CSOKWH/X3JUMQ390A8fWvS/ij41h8DeE7q+Zgbpx5dun95z0/LrXxdcXEt7dTXE7mSeVy7uxyWJOSa9zLcJGrerNaHx+eZhKglh6Ls3ufTPwR+M1z4wun0fW3jN+F3wzqAvmgdQQO4r2mvgXR9WudA1a11GzcrcW7h0P8ASvtvwZ4ot/GHh2z1S2I2zIC6ZyUbuv51GY4VUZKcF7rNcjzCWIg6NV3ktvNG6RkivEP2gfhpqHim703UdHszd3XMEyhsYUn5W+g5zXuAo49q82hWlQmqkdz3sXhYYyk6U9mcF8JPhhafDTw8LZFR9QuCJLq4Ucs3oD6DtXdEgAntXj3in9oG08M/Ef8AsGSJHsYMR3U3O+Nzggj2Gea9YW8S5sPtMJ86Jo96FOdwxxirrwq3VSr9oxwlbD8sqNB/Boc14c+LPhTxbrt3o2lazBd6lakiSBeG4ODjPXHtW7r+nWuo6Rdx3VvHcxiNm2SqGGQMjg18V6L8H/EmteMptR0CzubC9iu3cXbfu/KYsTyT/wDXr7M0+3v7XwksWqTLc6glqRPKgwGfbya6MXh4YdxdOd/zRz4DGyxqkqkLJdejP53vH/7RfxRsPHHiC3tviD4jt7eK/njjhi1KVURRIQAAGwABXPf8NLfFj/oo/if/AMGs3/xVc18Sv+Sh+Jf+wlcf+jGr94f2Qvgd8Pdd/Zk+G1/qHgfw/fX0+jQPLc3GnRO8jEclmK5J9685u+p7W2x+IqftMfFlGDD4j+J8g5H/ABNJj/7NX0t8A/8Agq/8WPhtqdlbeMLlPGvhxNkckVyipcpGOpSQAEt/vZr9WPHn7FnwV+ItqsGsfD3R1VRtVrKH7Mw/GPFfjv8A8FBf2O7b9lP4iWC6DNc3fhTWYmmtXuBloHB+aIt3xwR7Uhn7ffBz4xeGfjp4E0/xZ4Uv0vtLu0Bx0eF+6OOzD0r5C/4KBf8ABRhv2eb1vA3gVYbzxq0e66u5lDR6epHyjaeGc9cHgV80/wDBHb42XXhnxx4s8DT+dc6fe2LanbwqwCRyRA7z9WBUfhXxH8fPFd143+M/jLW7tpnlu9UnfEzl2Vd5wufYcUAXfHP7SPxR+Jepz3WveN9a1CW4l8wwrdOkQb/ZjUhR9AKxdM+Lnj7wrePJYeLde0y6I2s0V9LG2PQ81+yH/BOD9lr4aaX+zx4f8Vz6Dp3iDXdcj+03N9fQrPsIJwiBgduPavpLxx+y/wDCn4iaXcWGueA9FuYbj/WPFaLFL+DqAw/OgD8iv2ef+CrXxT+FNxZWHi6b/hOfDkYWNo7oKt1Gg7rKBlj/AL2a/Zj4TfEzTvjB8OtB8Y6RFcQadq9stzFHdJskUHsRXwNrH/BG/wANx/GjSNW0nXJB4A87z77SLnJnXByI0fup6c84r9GdH0ex8NaNa6bp9vHZ6fZxCKGGMYWNFGAB+VAHOfFj4teGPgr4KvvFXi3VI9M0m0Uks33pGxwiD+Jj2Ffjt+0n/wAFXviN8U7y703wK7eCPDTBowYtrXcy+rSY+T/gOK5X/gpL+1LffHj403+hWF6zeD/D0rWtnBG/7uaQcPKRxkk8DPSrH7A37Bd1+1Pqs+v+IZZtM8C6fJskkh4lvJP7iHsB3NAHy34l+JXi3xpcifXPEuraxOOj3l3JKR+ZqTwz8VPGXgt3bQvFOsaQzDDGzvZI8j3wa/oj8E/so/CTwBoFto+k+AdEFrAMK11aJPK3qS7gk/nWZ8S/2Mvg58VdEOmax4E0qBAS0c+nQLbSoxGNwZME/Q5FAH5efs1/8FZviF8NLm00v4g58aeHFxG07BVvIV4GQwA39z83PvX7I+AvGun/ABF8HaR4l0lpG07U7dLmAypsfawyAR2NfnP4G/4I7WPhv49w6nqutR618NrRhcw2UuRczOGyIpMcbR3I61+l2m2FvpdlBZ2kEdtawII4oYl2qigYAA7CgC1RRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAhOKa7ALk8ClJI9hXkP7SPxUT4f8Agt7S3lC6vqQMUK55RP4n/L9a1o0pV6ipx3ZzV68cPTlUlsjxb46fEseNPGb2tpLv0vTiYo9v3XfOGb39BXAocqDXK2N3uYckk8knvXQ2kwYYzX30KMaEFCOyPyXE1JV6jqz3ZaJxXsv7OHjl9I8QvoM7MbS+y8YxnZIB/IivGj0r6S/Zw+H507SpfEV9Hi6vRsgDDlIvX8f5Vw4+UI0Hz9TuyinUni4Ol01foep+NvG+k/D/AMO3Wt6zcfZ7KAZOBlmPZQO5NUfhl8TdF+K/hiPXNDkdrVmMbRzLteNh2Ydq+Z/2hrvxB4z1u6s9Qsbq00vT2KRRbGMbDtISBgk1qfsY6s+hahrvheZ2EUoW8to9nAI4c5/75rxpYCEcI61/e3+R9jSzZVcX7C1lt8z1XUP2ZfCWq+N73xNeG9nnu33yWrznyS3TOOv616naWcNhaRW1ugjhiUIigcADoKlklWGJnkYKijLMeABXy/8AFr9pPU9M8ZaYnhydU0G1nAvJQgc3C5+bHsB0rjpQr418id7Lqd1arhcv99qzl97PqFVGcgY+lQ6l/wAg67/64v8A+gmlsLxNQs4LqL/VTRrIueuCMik1P/kG3X/XF/8A0E157unZnqRs0mj+Yb4lf8lD8Tf9hK4/9GNX9DH7FjAfsp/C8Hg/2JB/Kv55/iV/yUPxL/2Erj/0Y1dVon7S/wAUfDWkWml6X451mx0+0jEUFtDdMqRoOgAB4FBR/SrNPFBE0ksiRxqNzO7AAD1Jr8av+Cuf7Suh/FHxroPgXw3e2+qWHh/fNd3ludy/aHwCisOCAB+dfG+vftFfE7xVbfZtT8d6/dQEYMX2+VQwPYgHkVY+DP7OnxC+P/iKHS/CHh681AyPiS9eNlt4fUvIeBj060AfVX/BHXwPfa5+0TqniCOMNp2k6W8dwzdCZThR7/dNeP8A7fX7PevfA34/eIpLy0kOh6xdyX9hfpFtikV2LFBjgFScYr9kf2Mv2VdN/ZU+FMGgpJFfa9dkXGp36JjzJcfdU9do6CvUviT8KfCnxe8NXOgeL9EtNc0udSpiuYwSvurdVPuCKAPwN/Zx/bs+KP7Mtp/Z3hvU4r/QCzP/AGPqaGSBWOMsvIK9OxxX3b8Mv+C1PhnUGht/HPgu90kiMb7zTJROrP3xGcED8TVz4r/8EXfCGtzyXXgTxZeeHiQ7fYr+P7TGW6gBsgqO3evjv4tf8EuPjh8LbB9Qg0m28V2SK0kj6JKZHjVe7IwB/AZoA/ZT4M/tQ/DP4+WYl8GeKrLU7kKDJYlvLuIyRnBRsE/hmtr476zdaB8FvHGpWMrQXlpo91NDIvVWEbEEV/Nn4c8SeIfhn4qt9T0i8vNB13TpgyyRM0UsbqehHB6jkGv29+EX7Qt7+09+wX4t8Q6hEg8QRaLe2N8IsYkmWIjeFHTd1oA/C6aebV9TaaeQyXFzLl5G6lmPJ/Wv6Rv2W/hla/CH4D+D/DVqsP8Ao9jG8skKbRLIw3Mx9zmv5tIHNreRO4IMThiPoa/pi+AnjW0+Inwc8IeIbFWS1vtNhkRW6j5QMH8qAN34heNtO+G3gnW/FWrCU6bpFq93cCFdz7FGTgdzXx0P+Cw3wJI/1fiEf9uH/wBlX1R8fPBF/wDEv4M+MvCmlPDHqWr6bLaW7XDFYw7DA3EdBX5Gf8OaPjZ/0FvC/wD4GSf/ABugD7L/AOHwvwJ/ueIf/AD/AOyr6M/Zw/aZ8IftQeFL3xB4O+2Cxs7k2kovYfLcPgHpk8YIr+fn4/fAvXv2dPiPeeC/Ek9pcaraxpK72MheIhxkYJAP6V+qX/BFj/kgviw/9Rw/+iloA/Q+iiigAorkvip8SdN+EvgbUvE2qq8ltaKNsMX3pXJwqD6mvCPgV+29afFfx3D4Z1PQv7GnvSwspo5vMViBna3AwSB2p2OeeIp05qnJ6s+pKKq6nqdpo1hPfX9zFaWcCl5Z5mCoijuSazvCfjXQvHWnNf8Ah/VbXVrRXKNLayBgreh9DSN+ZXtfU26KKKBhRXyh8av2zdb+GHxTvvCGneE4NYaDyxE/nOJJCy5wFANcyf25PiGP+aUXH/fM/wD8RTszgljqMZOLeq8mfatFeAfs8/taaZ8bdWn0G80uTQfEMKGT7M77klCn5tpOCCO4NU/iz+1Nf/Dj446R4Dg0K3vbe++zbrx5mV181ip+UDHGKLGv1qlyKpfR6H0XRSV84fFT9q3UPh58ddO8Aw6Bb3ltdPaobx52V180jPy4xxmi1zWrVjRSlM+kKK8J/aO+OXjH4HJBqll4Uttd8NyYWS8E7q8D+jgA4B7Gu3+DHxm0L41+EodY0iUJOoC3dk7fvLeTuCPT0PeixKrwdR0r6nf0V8z/ABr/AGy7fwJ41tvCXhDR18Xa2ZPKnSOQhUkPAjXaDub19K9y8Na9qsXgqPWPF9ra6LepA1xdW8EpdLdQM4LHqQOtFghXhOTjF7bnTUV8T23/AAUWMvjBbWTwxCnh9rzyvtv2hvMEO7AfbjGcc4r6b+LPxGu/A/wxvPFWg6b/AMJDMiRyQWsW4+crkcjaCehzRYzhiqVRSlF7bne0V8Qal+3x420e2+0X/wANDY2+Qvm3Dyxrk9BkrinWP7enjjVLVbmy+GLXlu/3ZYGmdG+hC4p2Zj/aFDv+DPt2ivJPB/xl1fXfg5rXjLUvD/8AZV9YW7zrYSll37YVkwSQCOWI6dqxv2Xf2ir39oGw1u4vNHg0g6fJGirDKZN+4E85HtSsdKr03KMb6y2PdKKw/HHiF/CXg7WtajhW4k0+zluViY4DlFJwT+FeUfsu/tE3v7QWn69c3mjwaQdNlijVYZTJv3qx5yBjGKLFSqwjNU3uz3Oiue+IHjaw+HXg3VfEWpuEtLCEykE4Ln+FR7k4H418t/Cv9vw+NPH+laHrnh630bTtQl8hb1LhmKOfuZBGME4B+tFrkVMRTpSUJvVn2LRRXzjN+1TqEX7Si/DD+wbc2jXYtv7Q85t+Cm7O3GKLF1KsKVubq7H0dRRRSNgooqOeZLaCSaQ4jjUux9ABk0ASUyaUQQySN91FLHHoK8R0P9s/4UeI/ElloVh4gebU7y5FpDF9mcbpC20DOPWtjXPjdHa3F/YHS3Yozw7/ADRz1GelehHAYly5XBr10/M462Lo0I3nLc6LRPi5ouvapbWFslwJp22qXTAzXb18oeFtZHh3XrLUWiMwt33bAcZ4r3DwV8V4/GGsiwXT2tjsL7zID0rsxuXuk+aivdS1PLwGZKsuWs/eb00O/rjfi38VNH+DPgm78U66s76dbOkbi2Tc+XbaMD612VfOH/BQP/k2PX/+vm2/9GivOwdKNfEU6U9m0j3Ztxi2jCg/4KR/CmWdI3TWIlJwXa1B2++A1fRHgD4ieHvih4bg13wzqUWp6bKcCSM8qw6qwPKkehr4s+BHg74Oat+yQl543tdBj1ERXJku5WRL1WBOwqQd+emBVL/gl5eX41rx5axvI2irHDIAxO0S7mAPpkr1+gr38Xl+G9jWqUFKLpuzvs9baHPCpLmSl1PrH45/tHeE/wBn6002bxK1y76gzLDDaRh3wo5YjI4rvvCviWw8ZeG9N1zS5fP0/ULdLmCT1VhkZ96/Nn41W+q/thftMeItJ8Pz79N8O2FxHbSDlCYVOcf78uF+le6f8E3viqdd+H2peBdQkK6joExeCOT73kOTlf8AgL5H41jicrjRwUaqf7xWcl2UthxquU7dOh9aeJPE2leD9FutX1q/g0zTbZd8tzcOFRR9f6V8v+If+ClHww0fUZLaztNW1aNGx9ohhVEb3G45x+FeTft8+LdZ+I/xv8L/AAn0y5aKyHkNJGpO155mwrMO+1efxr6q+Gn7J/w1+HHhq30yPwvp2q3QQC5v9Rt1nlnfHLEsDgewwKiOGwmEw8K2LvKU9UlpZd2xuU5ycYdCn8HP2wfhz8atRTTNK1KTTtZk/wBXp+or5Ty/7hzhj7A5r0f4lfEDTfhZ4H1bxVq6zNpumxiWYQLufBYDgfUivh39ur9mXQ/hhpNj8SPAtsPD7wXiR3lraMUjR2OUmjH8JDDBA46V6V47+JNx8WP+Cees+Irxt9/Lpaw3L4+9KkqKx/HGaueAw9T2NfDt+znJRae6YlUkrxluj6E+Dfxi0P44eEf+Ei8PpcpYee9vi6TY+5evGT612Gq6tZaFptxqGo3UNlY2yGSa4ncIkajqST0r5j/4Jxf8m9j/ALCdx/SvMP8AgpF8R9Wvdb8MfDXSp2jhvttxcxI2POdn2RK3sDzisFl6q5hLCU3aKb17JF+0tTU2el+LP+Cjvwu8PalLaWKanrqxtt+02kIWJv8AdLEEj8K6z4S/tufDT4tarFpVtfzaNqkzbYbfVEEYlPorZIJ9s1Y+C37IHw/+GHhKytbzw/Y67rjxKb3UNQgEzPIR8wUNkKoPAArw79uT9lHwxongW4+IHg7TYtA1HTXV723sh5cUsZIG8KOFZTg5GK6adPK69X6vBSTeilfr6EN1YrmdvQ+6KK8L/Yv+Kl78WfgNo+oapKZ9VsJH066mbrI0eNrH3Klc17pXgV6MsPVlSnvF2OiMlJJoK8y/aL+IuqfCv4Wah4h0ZYHv4JYkQXKFkwzAHIyK9Nrwr9tX/kgGsf8AXxb/APowV5+Jk4UZyjukz2cnpQr5jh6VRXjKcU13Vz5pT9u/4kyMFS20h2PAVbViT/49Ux/bi+KIBJ07TQB3Ni/+NeYfs4qG+OfgsEAg6gmQfoa/TfxhaQL4S1siGMEWM/Owf882r57BrE4qEp+2asfq+fzyjJMTTw/1CM+dXve1tbdmfB//AA3l8R/+eGj/APgM3/xVdL4K/b+16DUoo/FOjWdzYO2HmsAUkjHqFJIP0r5Ok/1jfU02vLjj8TF352fbVOF8nqwcHh4q/bR/efavxa/ae+IPgC90680ybR9W8M6xD9p0zUBasN6d0b5uHXoRXBf8N1fET/n30j/wGb/4quZvDJL+yLozX3WPxJKunZ6+WY/3mPbNdD+zH+zlonxu0HWr7VdRvbKWyulgRbXbhgUzk5FfumWTwVbK4Y3E0ku+h/IWeYXEYDOK2XYeq2ot216E8X7dnxBRwXtNIkXuvkMM/wDj1eh+Af2+Le7vIrbxdoYsomIBvLBi6r7lDzj6Vc1z/gn9oslm/wDZHia9gux937XErxn64wRXyN8QPAWr/DXxTeaDrUHlXlueGXlJEPR1PcGvQo0MpzG8KUVf5pnjVKuYYO0qj0+9H2N+0H+0r4q8B3Wi6p4QTT9R8Janah4dSeIyo0uTuXcCMEDHBryH/hur4if8++kf+Azf/FVzv7PetR+KP7T+GWsP5uka/Gxs/M5+y3ijKOvpnGDivHtQsZdL1C5s512z28rQuPRlJB/UV0YXLsLBuhUppuPXuns/XozGtjK8rVYTaT6dmfpT+zP8Zp/jP4Emv9RWGPWbK4aC7jgXavPzIwGehH6g167X53/sXfED/hD/AIsppc8myx1yL7KwJ4Eo5jP8x+NffHjDxHb+EfC2q61dMFgsLZ52J/2RkD8TxXxma4L6ti3TprSWq+fT7z6TAYn22H55vVbny3+0B+134h8A/Ei88P8AhqPT5bSyRUmkuIy7GUjLDgjpwK84/wCG6viJ/wA++kf+Azf/ABVeCeINbuPEmu6hqt25e5vZ3ncn1Y5rPr7yjlOEhSjGdNNpavzPlamPxE5uUZtI+9P+GuJfDHwY8O+Jtb0wahrmsPOkUFr+7hGxsZYnOB0ryHUv28/HNzKTZ6XpNnHnhWR5D+ZIrjviP/yb18Lv+ut9/wChivU/2Z/2bfh/8RvAtvrOt3smqarOziSwhuvK+zAMQAVX5iSBnJ45ryXhsvwlKVetTv7zXfq7abdDvVbF4ioqVOdtE/wRg6V+3t40tpVN9o+lXseeQgeM49uTX0l8FP2m/DXxjcWEYbSdeVSxsLhh+8A6mNv4vp1rwX9o/wDZG0nwN4VbxF4O+3P5MqpPpzkzkqxxuQ4zwe3NfO/hfTvFHhjxHpurWOlanBdWlwkqSLayAggj2oeBy7MaDqYZcr+7XzQfWsZg6vJWfMv66n6yUVV0y5a9020uHUo8sKSMpGMEqDirVfn7VnY+uTvqFFFFIYUUUUAQzzJbwySyMERFLMxOAAK/N34yfE2f4mfEPUdRYstpC5gtIyRhY1JAPBIyevFfTX7ZHxmXwH4MXw9YTY1jWAUbYcNFB/E349Pxr4TsbkkivsclwloPESW+i/U+QzmvztUY7Lc7XTrg5x+FdHp0+CBXE6fc4A5ro7C56HNe/OJ8bUidtpMlp/aNo1+sjWIcGYQkbivoM8V9HWv7TXheyt4oIdLvkhiUKqKIgAAOP46+XrKcOuDVzArysRhYYi3P0NcJjquCv7LqfUWmftC+GvE2qWunHT7hftMgiJufK8vn1+Y16lZaDpun3L3NrY29vMyhTJFEqkj0yBXwYhMbq6ttKkHI6ivsH4L+Pf8AhNvCkYmcHULMCKcE8t6N+NeDjsGsPBSpbdT6vKcyeLrOnXtzbp2R31xbR3lvJBKu+KRSjKe4PBFeOeIv2X/DWrRzCzmuNPMhzgNuRR3ABr2cHjrSEcV5NKvUo/w3Y+kr4Sjire1jexm+HtHTw9otnp0UjzR2saxK8pyzADqTVrUjnTbv/ri//oJqwBiq+p/8g27/AOuT/wDoJrFtyd2dUYqKUVsj+Yb4lf8AJQ/Ev/YSuP8A0Y1ftX+yr+xR8EPG37Onw+13W/h1pOoatf6RDPc3UofdK5HLH5utfin8Sv8AkofiX/sJXH/oxq/oa/YrP/GKfwv/AOwHB/KkWVdE/Yb+BHh3Uor+w+GWhw3URyjtEXA/BiRXsmi+HNJ8OWpttJ0yz0u3J3GKzgSFCfXCgCtGigBjuI1ZmIVVGST0Ar87vEn/AAVn07wx+01feDp9BWfwNbTDT21GKePzxOGw0uS2zZ7bu1fdnxM8Gt8RPAWu+Gl1O60Y6pavbfbrJts0O4Y3KfWvwb/ai/YK+Jv7OWr3dxdabceJPDLMzxa7YxmVSuesoGSh578UAfvt4a8Tab4u0a11XSbyC/sLlBJHNbyrIrD6qSPyNaZ45I/E1/M78Ovj98Sfg8ZY/CXjHV/DysNrQ285C49NrZA/Ku98Rft6/HjxPpB028+IuqLbNGYpBAyxtKpGCGIGaANX/golf6Hffta+OH0GKBLZbjbK1sVKPKPvEbSR1r7/AP8AgjZoMknwD8VTXMYexvtQMSq6khsKQ3UYPWvyw+D3wT8a/tBeN7TQvDGl3WqXt3KPOuyrGOFSfmkkc8Ad+TX9A/7L3wF0/wDZu+DeieCrORbie2TzLy6QY8+dvvvj60Afg9+2H8IZPgj+0J4t8Nne9qt01xayPGU3xOdwIBA+nHFfZP8AwSw/bcj8IvF8IvF8oXTJpGk0rUprhEW3Y9YmLsOD2xn6V9nftxfsRaR+1j4UintJItL8Z6chFjqDD5XH/POT1Hv2r8Pvi38DvHPwJ8Tz6N4u0K80i8gchZyhMUoB+8kg4I9waAP6Y4pFmQSI6ujDIZTkEUSSrDGzyMERRksxwAK/nB8Fftj/ABo+HulW+maF8Rdas9Otz+7tTPvQf99AmovGn7X/AMZviFpUuma98RdbvtOlOXtvtGxT/wB8gGgD0/8A4Kd+ItN8T/tb+JbzSr2C/tVt7ePzraVZE3BMEZUkZBr7p/4Isf8AJBPFn/YcP/opK/Lf4N/s5/ET9oDxDFpvhLw7e6k0jgS3siFYIs9WeRuB69cmv3L/AGHP2VZP2TfhTN4du9WXV9Tv7n7bdyRriNHKhdqdyBjqaAPoyiiq2o38GlWFxeXL+XBAhkdvQAUCbtqzkPjP8LrX4xfDvU/C91cNZ/aQrw3CDPlSqcqxHcZ6j0NfD6/s5+Lf2YvEmkfEG9e113TNGvFknitIpQ/l52luV2jg9ScV9j+H/j1pmt69Dp72E1pFO/lxXDuCCT0yO2a5f9on43eC7Xwb4g8IJfQa74n1CFtPg0WzHmytO4woIHC4Jzz6UoTUvhPIrfV8RH20Zarr5nnX7Qvx00r4z+C7TwL4NP2vUddZWlm81HS1iX5mLiJnPbuMV137Ffwki+GXhXW5v7dttYutQuE82OzbMcGwEAdc5OT1x2r5Y+Hfw/1v4JaneX/i62i0mz1OwksINYhmWdLCdsECTYSUzgrntmvdv2bPGMPw31W6GtapAfD2qKEgv7a4E9qJ1PRmUnaSD3xWtk1oThmq1T2tX4u3Y+q/EnijTfCdit3qdzHbQs4RTJIqZJ9NxFaNrcxXttHPC6yRSKGV1IIIPuK+X/jjeah8edesdG8CCTWLHS0Z7u4ifZb+YxG0bjgEgD9a9++Gfh7UPCvgXR9K1S4+1X9tAElkDbhn0z3x0qWrI9hO7Pz7/aY8U3vgj9rq61/TYEur/T5beeGGVSyuwTgEDn8q6U/t8/E/n/iktL/8BZ//AIqu98f/ALPfi7xP+1xZeK20BL3wj9rgaeeWSMqyKmGyhOTz7V9P/wDCqvBv/Qr6T/4CJ/hTujwqeHrynNwlyq/3nxx+x14A8ReO/jPqfxN16BrFVaWUqLZ4VlmkGML8u3aBnvmuZ/bWm1C2/ag06XSSV1RLOza1KruIk3Nt4wc89sV+hel6PY6Jai20+zgsrcdIreMIv5Cvkv49/Anxr4z/AGnPD/irSdH+16DbfYvOufORduxyX+UnPANCepdfDOnh1Tjq73ZwP/Cd/tPf8/d3/wCCdv8A4zXlF/qXjHVv2ivC9x46d5PEBvrIO0kBhOwONnylV7e1fqkIU/uL+VfHXxz+Anjfxd+1Do/ivSNFFzoEEli0l0JkXaIyN/yk54oTIxGEnCKak5arTc+vdW0qz13TbnT9Qto7uyuYzFNBKu5XU9QRX5w/HzwDrf7Jfj97rwVrlzp+la9BKkSx53RoeGjJIwcZ4PUe1fpTXyv+298GPF/xbPhT/hFdK/tP7F5/n/vkj2btmPvEZ6Gkjtx1Lnpc0V7y2tuWP2PP2btP8EaBZ+N9ZA1HxLqkIuIXlU/6LG4zxu53sDkt+VVf2+vitP4T8BWfhWwfy7rXWPnurgMsC4yMZz8xwM19GeAtNuNG8DeHrC7j8q7tdOt4Jo852usahhke4NfJ3xC/Z/8AHfx//aF+3+KtMl0nwLbMYYHFyhcwL0wASQznnpQtXczq03Sw6pUlq/6dz5/m8Q/Db/hnSLw0ttdHxis/9oNfnydplPBj+/u2BeMYznmvq/8AYM+LE/jb4cXPhrUH8y+8PMsUUjMC0lu2SmRnPynK56dKvf8ADAfwtz/q9V/8DD/hXB/C34CeP/2f/wBoK4uvDulyap4Du2EEs32hN3kNyCykglkPt/OnozlpUq+HqxnJabOx3n7fwA/Z+m4/5idr/Nq3v2KgD+zt4b47zf8Aow1N+2B8PNf+J3wek0Xw3Y/2hqRv4JhD5ip8ik5OWIHetf8AZe8Fax8Pfgxomh69afYtTtzJ5sO8Pty5I5Bx0pdDuUZfXHK2nKdF8av+SReMf+wVc/8Aos1+bf7P+v8AxU0Wx1Rfh1NNFC7IbvyrI3GWx8vRGx39K/TH4oaPd+Ifhz4l0ywi8+9u9PmghjyBudkIAyfevBv2Ivg34r+E2leJYfFekjTpLuWJoAZUk3AKQfuk4oTsjLFUZVcRDlulZ6o8N8V+Nf2jbnwzqsWsXV02lPbSLdBtKZAYip3c+SMcZ5yK9C/4Jsf8gPxxjp9ptv8A0B6+qfiZolxr3w88SabYQLNe3enzwwx8Dc7IQBk+9eB/sWfCXxh8G/D3jAeJdFa0ubp4ZbWBZkczbEbIBBwOSBz60XuiFh50sTBtuS117Hm3/BQn4rz3es6X8P7STy7OBVvr9lYHe54jUgHjaMnB9RXj/wAYPE/w61b4c+D7Hwlb3dnr+hoIZbiQxf6QrfMzEo5bcH5Bx0Jr2zwv+yl4s+Mnxe8QeJvivYzaXpdwGkhhgulLuxOEQFScKqivTJf2Afhg0ThF1VHKkK32snB7HpTukcs6GIxEp1EtH33sjtv2V/inL8V/hDpeoXZB1Oz/ANCujuBLOgADHnIyMHmvly8/5SHRf9hNP/RVen/sofCz4j/A/wAe67oeq6W03g29dzFfLOjBXU/I+3ORuXg8dcVn3PwI8byftmR+N10fPhkX6zG989PuCPGduc9fajqdE/aVKVLmi7pq+n4n2HRRRUHuBXyX8TP+CgPhTwZ4l8R+Fbnw9qU93YSy2TzRzRBGYZXIBOcV9aV+aXxw/Yf+Kni34peMfEunafpz6Ve3895C8l+isYySQSvY47V7mU0cJWqSWLdlbTW2phWc0lyHzH8P/Flv4S+KOheJriF5rWw1RL54kIDMok3YBPGa+8fhl8evAHx1+Ip0LT9L1uw1C9juLsSzXELRqUUuRhcmvz68PeGL/wAT+KbDw9YIj6ne3QsoUdwqmQttALdAM96+zv2Vv2WPGvwl+Nun654mk0e202G2ubaUwalHJIrOhUDaDnrX3eZqgoOcpWmou2u/y66nkOnCpZTSa8z2LwlpUOueILKyuGdYZmIcxnDYwTxXEeAf2wvh7o/xDtdOsdC1w3s92NNV5rmAoGaQJuwDnrWvrPx++Enwg+IF5pep67rT6to8zQzRJphaMvt6BgeRzXwD4c8Q2emfE/TtdnLiwg1hL1yq5byxNvPHrjtXFSw31xT50+XlVt1e9/v6HDg8N7BXqRXMn69j9xbK5W9s4LhQVWaNZAD2BGa+dv8AgoH/AMmx6/8A9fNt/wCjRUXgD9uv4WeJtR0Dw3Y3Wqtqd2YrOJX09lQyEActngZ712H7Wvwy134vfBLVfDPhyGGfVbiaB40nlESkK4Jyx9q+Mw9GeDxlJ4iPKuZPXTS59NJqcHy6nyH+zZ+wr4b+NXws0nxZqniTVbKS6kkWS0tUj2AK2OCQa+i/ihpXh39jb9mPxEvgyz+y3EifZ4p5ZA001xL8gkZj94gEkAdMcCu2/ZS+G2ufCX4KaP4a8RRQwarbPK0iQSiRQGYkYYV55+278IPiR8cNK0Lw94Ps7R9GhkN1ey3F4sReUcIu08kAZP416U8ZLGY72Var+6Ur6vSy/MyUOSndLWx8Pfs5/tG61+z3/a91pPhSHXbzVCokvbkyZCrk7Rt45Jyav/An40XHhf8AamsvFY00aJaa9fmK709GKxok7YOC2OAxzzX6M/Dj9mjwP4L8C6Jot54a0rUryztUjuLye1V3mlxl2JIyfmzj2xXiv7Wv7Gd146n8O6z8MNK07S9XsXKXEMbraoy5DJIOMblYfrXqxzTA4ivOEocvOmnJvTyMvZVIxTvt0PI/24BP8LP2r/CvjyJDLDNFbXQGCAWhbaygnjlcV+hfhTxNY+MfDun61p0yTWd7Cs0bI6uACM4ypIyPrXi/xQ/Zx/4aL+D/AIfsPGka6J42sbVf9NtmWYQzhcPyOGRiM49/Wvm/R/gl+1d8G4H0Lwpq0epaJG22Bob2NowPVVlwyfSvLkqGPw1Ok6ijUp6avRrpZmqcqcm7XTO8/wCClnxTs9L+Hum+B4DHNqGqXK3M4WRS0MUfIyucgsxHUY4qK/8AB8vgr/gmtqNlOW86fSxdurKVKmSZWxg+xFYPgD9hfx58SPGsPin42a+LlY3BOnR3HnzTAHIQuPlRPZcn6V9Q/tDfDW/8dfALxJ4N8MWsC3l1ZpbWdu7iKMBWUgZPAGFq5V8Pho4fCU5qXLJSk+m/cSjKXNNrpoeWf8E4v+Teh/2E7j+leK/8FItEuPC/xT8E+NrZC37tV6HHmQyBwCcY5FQ+BP2dv2qfhnof9j+GdSs9J03zGl+zxajCRuPU8ivpvVf2e7z41fALSPDHxQuC3i63jMjapAyyPBPk4YEcMMYBHetZVaOEx7xntIyjJu6Tu7MSTnT5LWaPUvhh8QLD4oeBNH8Sac6mG+t0laNZFcxOR8yHaSMg5rwL/goT8U7Twf8ABa58OI0cmpeIHW3EZkXdHECGdyuc9gAcY5rxfSv2eP2nvgS8+l+Bdbi1XQtxMX2e7QJz38qXBQ+uMj3q94e/Yn+K3xn8W2+tfGfxH5VlAw/0RLkTzyL1KKF+SMHoTnPtWFHCYTD4hYmVeLpp3ST18lYpznKPLy6nuH/BP7wdL4U/Zy0qefcJdXuZtR2spXarEKvX/ZQH8a+kaz/D+g2HhfRLHSNMt0tNPsoVgghQYCIowBWhXzuKrfWK8638zbOiEeWKQVleJfC+k+MdJk0vW9Pg1TT5CGe2uU3IxByCR7GtWuJ+MXxOh+EPgS78TXFhJqUdu8aG3ikEbNubHUg1xzcYxbnt1OzDU61WtCnh/jbSVtHfpqRaN8Cfh94e1S21LTfCGlWV/bOJIbiGAB429Qa7e4t4ru3lgmQSwyqUdGGQykYIP4V8zfD39uLTfH/jbR/DkXhO7s5NSuBAtw94jBCe5AXmvpLVtQGk6Ve3zIZFtoXmKA4LBVJx+lYUKtGpFuja3oenmeDzLCVoQzBPna0u76X73fU4P/hnH4Yk5/4QfRs/9ewr4v8Ah/8AswS/FLx54g26lbaRoVjqMyPDErGby1c4VBjaOBjk1603/BRDSVYj/hCr3g4/4/k/+Ir5b0z4xeJPDHjW/wDEHh/UrnTftN3Jc/ZWkLxkMxOx16N1x0rwcXXwU5QsrpPW2n+R+o5FlfENCniFUk4TklyuT5lfW/V29bHR/HT4gW3iPU7Hw1oli2leF/DataWVo5y7NnDyvjgsxFfR/wDwT7/5E7xX/wBhCP8A9FivBvjVpeleL/B3h74n6HZx6auryvZarYRDCQ3iDJZR2DDmvef+Cff/ACJ3iv8A7CEf/osV+xV6mHq5HGeFVoaW+8/m+dHFYfOalLG/xE3zep9X18Wf8FA9Hgj1bwrqari4lilgc+qggj+Zr7Tr4W/bz8aWmseMdF0C1lSWXTIWkuChzsdyMKffAz+NeJkSk8dFx6Xv9x2Zq0sLK/l+Z4F8Lrl7T4k+F5oyVdNSgwVOD98Cuo+MPhh9S+OHj61slC/Z7q5u9iqTwo3sAB9TWR8D9Bm8SfFvwrYwDLG+jlYnoFQ7ifyFerfC+Wz+I37WXiDzU8yw1STUIyp7xlGUfoK+7xFX2NaVRfZg3+On5M+Vow9pTjDvL9P+GPn3RNXn0HV7HU7VtlxaTJPGR/eU5FfaP7XXxY+3/AnwzDZsqt4n8uaUK4JESKHYcHu20fhXx9468LT+CfGGsaDcgiWwuXh57gH5T+IxU3iXx7qvivQvD2k38ge10O3a3th32s2ef0H4U6+Fhi6tHELaLv8AK2n42ClXlQp1KXfT8dfwKfhPw7L4r1+20uFijTB2LhS21VQsTj6LWRnNfRP7JXw+/taLxn4tuIs2+laVcW9sxHBmeJsn8F/9Cr51T7orqp11UrVKa+zb73d/5GE6ThTjN/aue1fEW2mf9nL4YzrE7QpNeh3CkhSX4ye1eP2GpXelziayuprSUfxwSFG/MGvrfwl8TPBXgP8AZs8HWnjTw9N4hs9Qe6EccUSP5ZVzk5Zhg89q7bUf2LPh7410u11XRJ9Q0JbyBJ41ilEiAMoYfK2fX1rxIZlTwnNDERai5Ss909Wek8FPEWlRkm7K66rQ+WvDH7TfxL8KeUlt4oubu3j4FvqCrcIR6fMM/ka+lvgP+2OvjzXbXw94p0y2sL+4+WK/tpAkLt2DK54J9ifpXkfxU/Yr8S+AdFutZ0rU7fX9PtUMk8YQxTog6kDkMB7EH2r56s7yfT7uG6tZXguIXEkcqHDKw5BBraWFwGZ0nKilfutGn57fiZqvi8DUSqN+j1P2IoriPgr4uuPHXwt8Oa3dndd3NqpmbGNzjgn8SK7evzOpB0puEt07H28JKcVJbMKKKKzLErL8SeILHwrod9q+ozLb2VnE00sjHgKBmtMkZr4g/wCCgnx1FpHbfDvSrj95LifU2jbkL/BGfrnJ+grswWFli66pL5+hlVn7ODkfN3xX+KF38WPiBqviG6c+XNJttotxIjiHCqPw5/GsTT7o4x0rkrKfBrdtZ+gr9TVONOChFWSPhMRFyk5Pc7GwuORXRWFxgAZrirC46c10NjcZIrCUTx6kTuNPufu1uwyCRa42wuAcYNdHYXGa4Zqx584mlkjpXZfCnxxJ4E8WW92XP2CciK4QHjaTwfwrjQeR6UgXr9awnBVIuEtmKnUlSmqkN0foDb3Ed1BHLE4eORQyspyCD0IqQda8Z/Z28fjXdEbQ7ybde2IzEXPLx/8A1un5V7MOTXwdei6FRwZ+t4PExxdGNWPX8x1MkQSKVYblYYI9RT6juHMUMjjkqpI/KsDuPGr79jL4Handz3d38L/Dk9zO5klle0GXYnJJ/GvVfDfhzTPCGh2WjaNZQ6bpVlGIba0gXbHEg6Ko7Cvin4T/ALUXxT1L4oaNdeItU0XVPBuv+JL3w9a6JZWgS+tDDkrMzfxJxzmjxd+0/wDFTQPjL4su4dV0STwJ4c8RWWhS+HjaA390J/8AlpE/XK9cUAfdORRketfK/wAdPid8UH/aS8GeAPAXiTRfDOnaho76reyazZiUybZQpRSeQSOKX40/tW3vwa/al+HngbUmhHhjX9NmkuJFiBkFwM7SGPReDQB9T5FRXNtDeQPDPFHPC4w0cihlYe4PWvib4bftp+KPiH+zh8bfiRbLaiTwzqFxFoqNAABCuNnmD+I811Xjf9prxd4duPgALb7Js8b20suqK0IPK24kGz+78xNAHo/jn9i/4KfEOS7m1j4eaM95dHMl5BAIpc+oZcYrifD/APwTU/Z+8O6kt6ngmO+ZXL+VfTtLEc9ipPT2rz/4h/tmeMfBP7G3hv4rlLSTV7nWha3aLAChtxK6sFX12p1rsPhd+2JL8Xv2r4vAmgyW8nhWLwymp3DBAZBdNtOzf6KrAECgD6N8D/Dbwt8NNKTTvC3h/T9Asl4ENjAsY/Tk102R7V5V+1B8Wb34H/A/xP4y021S8v8AT4B5Ecn3A7MFDN7AnJ+leZfB74yfFOy+DnjjxJ8QbfR9Zl0fTzqelato5C2+oxmIybSo+6VIANAH1FxWD4w8DeHfHulS6b4j0Wx1qxlXY8F7AsgI9ORxXyv+yh+0d8TvG3xAl8P/ABBOj3sGpeHk8S6fLpkRia2iZseQ394j+9Vj9mH42fGv41+NB4nu7TRJvhZe3d5Z/Z4B5d1p7QttUknmTf8ApQBr+M/+CZv7P3jW/wDtcng0aS2MeVpNw1vH/wB8ir3gb/gnJ8AfAnmeT4EtdWZhjdq7tclec5G41rfBv486v4w1j40rrslnb2Pg3VpbS0kAEYESx7sue/PesD9kL9qLVP2gfgh4q8R6h5Ka/o1xdxN5MYWPCqzREDuMAfWgD6O8PeGdI8KafFY6NplppdnEoRIbSFY1AAwBxWpjFcR8EfFV/wCOfhP4W1/VGR9Q1GxS4naNdqlyOcDtXcUAFUNd0mPXtGvdOlYrHcxNEWHUZHWr9FG4mk1ZnzpP8EfEfh66F/b/AGe/jtJBMqRuQ8gU54B78V4Z4S+Btro/xan8UWmuHVZLieaWy04wMLkTS5GJGPHy7jyOuO1fX3jH4xaX4Yvp9MihlvtSQbQkY+QOegJrhIPhnrngqSHxaZILm4tnNzPZKCCFPLAH1AJrj+C6p/M+bq4enGVqGqW/l/XzOW8cfA+O1+GHiSHxXrttokF7CscUozIFlDblyB97kYwK8Y+EnwnlvvDl74M8N6jHr2o390moXd0Y2htrSONSqgbuSzbuePSvof4qbP2hvCsdh4dZodW0+UXP2S6+USrjBwemRV79mf4M6x8OP7U1PXRHBd3iLDHbI4YqgOSSR3JrspckYe6z0aOHoXjOlql1Od+FviOL9m17zwt43jFmt5J9stdRtVMkUowFYHHIxj0719G6VqtprenW9/YXCXVncIHimjOVZT3FeefGv4J2/wAXrfTib9tOu7JmCSBN6srYyCPwFdh4F8JQeBfCmnaHbSvNFZx7PMfqx6k/nVNp6nopNadDdozivHL7xfceHPi7q7G2vdSg+zKq21tltp4O7H+etUfH3xAuddudCih0/UtH23qFmnBQSAkccda5nVSTOGWNhFSvunax7lSBgTgEE/WvM/irrmonXtD8PWd42mw6i+JbpOGxnGAapeJ/hlF4U0K51fS9a1C2vrRPM8yWcssmOxHvVObu7LY0niJJyUI3Ud9T1qm71zjcM+ma8/tdd1rxT8JRf2TCHV5YSofITcQcEgnpkV5fFYwWdtu1jTfFFvfrzLdRuSob1HtUyq2tZEVMXycrjG6avfb/ADPpKkyPWvKtU1mG5+Cd9cadqlzeNGiqbmYlZQ29cg+lcJp13oEmkwyXGp+Jft5jywhDFN/sfSh1bEzxqg0kt1fc+kaTNeNWuoa3/wAKR1WfUZLlLhT+4llysuzcuDnrXV6L4eHjD4c6HBc3t1A3lJIZoJCrseepqlO+y6XNoYh1HaMdbXO6yPUUteD2Hgv7V8S9Q8PNrGpizt4BKri4O8kgHk/jXqpNr8O/B8rSXE1xBZxswkuH3O5J4BP1OKIzcrtqwUq8ppuUbJX69jos0tfNemeNbrStSsfE8us/aZrm6cXOm+YT5cR6cdP8ivYPidqPm/DTU72zmZQ8KPHLG2DgsOhFKNVSTfYinjI1ISkl8OvyO0ormPhxNJP4TsnldpHMaZZjkn92tdPWqd1c7IS54qXcKKKKZYUUUUAFFFFABRRRQAVBf2xvLG4tw20yxsm70yMVPRRsB+efhv8AYvsfhr8WNK1u/wDiBbyS6VqaX0lounvlgH3bQ2f1r13Ur2G48T3F4hzA92ZQ2P4d+f5V6j4z+EWq+IvEl7qFvcWyQzMCquTnp9K8kudPe11OSyZlMiSmEkdM5xX3tDErFWnKfNK2u2n3JHw2YOspcs4Wim7ef4nmPxM/Y90/4w/FfXtfsPH0FtJrN01xFaPp7kpx90tnHavi/SPDDat42tPDouBG9xqC6eJyuQpMmzdj9cV+uvhT4O6rofiGyvZ7m2eGJiXCE7sYI4496800v/gnZ4F0rxba+II9c1prq3vlv1jZ02FxJvweOma0oZxRw6dOdRtJLl09eyXke7QhXqxcqsbO5598Kf8AgnXqPhLxh4Y8VP4ztrmOyuIb42ws2BcDDbc5r6p+Pvxfj+Bnwzv/ABdLpr6qlrJHGbVJBGW3ttzkg9M139larZWcFuhJSGNYwT1IAxXzt/wUE/5Ni1//AK+bb/0YK+ZjiamZYulHEu6ul20b8j1XFUoNxPWfC/xKTxJ8IrPxyLFoI7jSzqX2MuCVAQts3fh1rA/Zx+OkX7QfgKTxNFpL6Oi3clr9nklEh+XHOQB618veCdD/AGjZPgFp82l694ai8IHRC0UEsX78W3ln5Sdv3tue9ch8LfibrPwq/YF1vVdAma11O5117GO6QcwCQjc498AgH3rteVwlCcYSTk5pKzeid9zP2rur7WP0jEilioYFh2zzSswUZJAHqa/Pn4mfBO5+Dn7PmjfFjQfHGvr4xijtL64nuL93iufOCkpsJxgbvxANbn7QUvxC+I6fDHxRHpmra/4NudHhutU0Pw7eGC4ad1yxIU7scjBwRwa5Y5ZCbi4VVyttXatqumr69NUX7VrdH3UGBGQQR6imtKi4y6jPTJ618N/s9+MNC+wfFTS9C8S+J7ORdHuJ08KeJQxmsGWM5aOUkk4P0PIrlf2ePgQPjX+zrqvivX/GOvnVrSS6TTSmpSLHZ+V82SM8ljyc9qJZZGnzOrUsk0vh118r/wBdAVVu1kfaHxs+Jmp/CrwlFrGk+FdQ8YXL3KQGw01GaRVbOXwFPAx6d6x/HP7Rmi/DvxF4G0PWNNv11HxZsW3SJAVgZioIkyQRgt6dq+LvEfxe8UeLf2G7G8vtXvP7V0vxOml/2jDOySzRKMruYEE8Nj3wK2v2pfh9Z6r8X/gnNPfaj5niOG1humF0wMYHlrui/uE5ySO/NdtLK6cZRp1+81dX15Umv8yHVb1j5H6HswUZJAHqaq6lfrp+l3d4B5ot4Xl2g/e2qTj9K+NP2mrrw1ZfE7wv4X1nxX4o1WwsLFI18HeG45Hurg7SFkllVhkng/hXO/sk+JNUi+JvxZ8NKut6b4eh0p7i10XXZ2lntTggbixyCQelcEcsboe35ul7Wtpe2/8AwLeZo6vvctj6l/Zz+OUX7QPgSfxJFpT6OsV9LZfZ5JRISUCndkAdd1ep18p/8E3P+SB3/wD2Hbr/ANBjr6srix9KFDFVKdNWSehdNuUE2FFFFcBoFeFftq/8kA1j/r4t/wD0YK91rj/it8NbH4teC7rw3qNzNaWtw6O0tvjeCrZGM1hiIOpSlCO7TPUyvEU8LjqFer8MZRb9Ez8xvg54osPBXxR8Na7qjOmn2F2s0zRJvYKM9B3r7Y8Q/tsfDHUtA1O0hvNSM1xayxIDYsBuZCB39TWR/wAO+vB//Qwav+Sf4Uf8O+vB/wD0MGr/AJJ/hXz+Hw+Ow0XCCVmfqea5rwznFeFfE1J80VZWVut+zPg1zl2I6Ek0lfef/Dvrwf8A9DBq/wCSf4V1vgL9jHwB4I1CO/liuNcvIm3RNqDBo0PY7Bwce9cUcpxDdnZL1Po6vHWU04OVNyk+1rfiz5V8XWUngP8AZr8MeH9QzDq+u6o+s/ZH+/FbhNqMR23da534W/HzxX8H9PvbPw9Laxw3koml8+ASEsBjjPTivsPxp+xxovxA8Q3Gta14m1e6vZsDPyBUUdFUY4A9Kw/+GBPB/wD0HdW/NP8ACv2bLcVluCwMMFUfMlvp1P5bzd4/NMxq5hblc3fR7I8A1f8AbJ+J2rWb241W3sg3WS1tVR/wPOK8Yu7u61a+kuLiWW7vLhyzyOS7yMT+ZNfdMP7A/gtJFaTWdWkUHldyDP44r1D4f/s5eAvhvcJdaXoqS36crd3h82RT6jPA/AV3LOcuwsX9Whr5K34nl/2bjK7XtpaebufHfh3SW/Z48BXniLWlFv43161a20jTH/1tpA4w88g6qSOADzVL9jYlvj3o5JJJhuCSe/7s19c/GH9mDQPjN4lg1rVNSvrO4htxbBLbbtKgk55HXmqHwu/ZK8OfCrxja+ItP1XULq6t0dFjuNuwhlwc4FczzbDVMLU52/aTTvpptovRG6y+tCvDlXuRff72eJft5/Dr+zPE2k+MbWPEGop9kuiO0yDKH8V4/wCA18phSxAUEsTgAd6/V/4pfDTTPiz4QufD2rNJFbSusiyw43xspyCM141ov7Cvg3R9Ysr5tV1K7FtMs3kSlNkm05weOlVludUKGFVOu3zR206dP8icZllWrXc6S0Z1Hwr+Hw+HP7N0+nyR7L240u4u7njB8x4mOD9BgV+bafdFfsFq2lxato95pzkxw3MD27FOqqylePwNfNg/YD8HAY/t3VvzT/CubKs1o0JVZ4l6zd9r9zbHYCpVVONFaRVj51+JH/JvXwu/6633/oYqx8Mf2tvGvw00a30iM22saZbjbDDeqS0a/wB0MDnHtX2xon7P/hLT/h3ZeDtRsl13TbMu0Ul6o8xSxJJDDoee1efaz+wv8PtRk32k2p6Z/sxThx/48K6YZrgKsZUcRFtcza07tv1W5jLAYuElUoys7Jb9kfO3xE/bI8aePtDu9ISCy0eyukMc32VS0jKeo3MeM15F4J8E6t8QfEdpomi2kl3eXDBfkGVjXu7HsB6mvuTSP2Ffh/YSh7u41PUQP4JJgg/8dFe0eCvhx4b+HdibXw9pFvpsbAB2iX55Mf3mPJpvOcHhKbhgqev3L59WJZbicRNSxMtPxJPh/wCEovAngrRtAhYOlhbJCXAxuIHJ/E5roaKK+HlJzk5S3Z9RGKilFbIKKKaSR3qSjivjL8TdO+EPw81fxPqMiqlpCTFG3WWU8IgHucV+NHiXxnf+OvFOp6/qkzT3t/O00jMc4yeAPYDA/CvpD/goZ8ex488dReCtJug+jaGx+0tGx2zXOOc84IXoMdya+R7eXa+Ogr9KyTA/V6Htpr3pfkYVY86sdXZXGcGt2znziuSspxkVuWc2Mc170kfMYilZnW2VxtI5robG45HNcdaT5281vWNxyK5pI8GrA7TT7rBHNdJp9zgjmuIsbjGOa6KwueRzXFOJ5k4na20okTHcVNWTp910rVU7gDXI1Y4mrG14O8TT+D/EVnqlsTuhfLqP417rX25oWs23iDSrXULRw8FwgdSDn8K+ChwT3PUV7z+zX8QvInk8NXsvyy5ltGc9D3Qfz/OvEzPDe0h7WO6/I+lyPG+wrexm/dl+f/BPo2obsFraZQMkoQB68U8E45odwilm4AGSa+TP0c+Qv2Lv2Y9G8K3/AIh8eeIfC9zY+OJdcvxBcagz5SBpDteNCcLuXuBzXkHjL4AeIbb49eJfipD4S1C9u9J8bWcscX2dpfttg8e13iToSjYbd2r7Js/2l/AeoDR2g1OV01bWJtBtX8lsPdx53qfQcHmo/Gf7UXw38AfEvT/AeueIo7LxDeBcRtGxjhLfcEsmNqFv4QTzQB4J+0v4EsNe/a4+H3iXxP4M8Q+IvClpoUkYm0iylnEF0ZsoJNhBHHJzxVD9qv8AZcf9pL9qHwbYapp+q23hBfDsyy6zZpgWs4cFF3HoxGeK+kvix+0p8Pfgnq2iaZ4u15NNvNXP+jxhGkITOPMfaDtTJxuPFRfGn9pbwR8AtN0S+8U3V39l1l2S0fT7V7rcFUMWOzOFAIOaAPkH4cfALxH4B/ZQ/aN8FWHhnVFa41K4i0W1khPm3kIUKjIP4s461t/H/wAB+N9E8Afs7+KtJ8G6n4kuPCNqY9R0awQG7RpLYIPlPoQc19hL8Y/Cs/hzwzrtrqa3uleIrqGz065thvWSSQEqDjp0Oc9K8+8d/tn/AA6+HXxQj+H+rnWh4ilkSJEttKmliYvjBEgGCBkZPagD5m8b/AvxfrX7Cvw28H6j4UvrjVX8RW9zqOkwrulht3mdn346YVufSuu+AH7JS/s2/tX2a+HbbVL7wtcaHdzSandoCkU8kiYg3j0UcZ54r6vvPi74X0/4mad4Bn1AJ4nv7JtQgtCp5hUgEk+uT0qaD4paBc/Eu68BJcv/AMJHbWKai9uYyF8lmKghunUHigRjftCalrWk/CDxFc6B4UtvGupJBhdBu13R3aEgOhHf5c8V8nfs4/DXxTqnw6+P8Vn4F1TwNpHiK2MeheHtTLII5DA4cRqxO1SxGK+9ZJViUs5CqoJLE4AFeX/Dr9pj4e/FbxtrHhTw1rq3+saXnzY/LZUlUHDNExGJADwSvegZ8vfsa+FvGd98WrbUta8E6x4Ws9H8FxaBLPqsXlrNcq+T5f8AeXjrWt+xbf8AxL+GGqQfCrUPh3fWWl22pahean4ivFK2+13LQiBgcOT3r3jRP2tvhzrvxdvfhtFqVzb+J7Wd7UpdWjxwSyqMlI5SNrH2Bq58QP2pvhn8L/HVh4Q8R+JYbDXbvb+5KsywBvuGVgMIG7E9aAPmG98G+NdB8AftQQW/hLV7q68Ua80GnRwwnfPDKoQzR+qgZOa2v2X/AIM+NPgZ4q+JfgZ7O71Dwld+Hre6sNUls0i866MDI0OUwCw4Hqa+oPFXxu8JeDPEceh6pqBhv30yTV1VULK1tH95gR/KuW+IP7W3w7+Gfw88N+Ntav7saH4hIGnNa2jzSy5GfuKM9OaAKn7J/jM3vw20TwpdeHvEGiapoenxw3R1fTXtoWYZBEbtw/TtXudcz8O/iJ4f+KnhOx8S+GdRj1PR7xSYp48jkdVIPII6EV01ABRRRQBw2qfCHRtV8VrrkrSiTzFleBSNjsOhP5V2d7aRahaTW0674ZkKOvqCMGpqKlRSvYyjShC/Kt9zjPBPwt0vwPf3F3aSzTzSrsBlI+Rc5wK7OiihRUVZDp040o8sFZBRRRVGhztl4MgsvGN54hWeRp7mEQtEQNoHHP6UnjDwVb+MP7P8+4kg+xziddgB3Edj+VdHRU8qtYy9lBxcbaMwPF/grTvGdmkN6rLJEd0U8Rw8Z9jXKn4NG8KRan4j1PULFSD9mkkO047HmvSaKThGTu0RPD0qj5pLUxdT8I6dqfh4aK0bQ2CqFRIWKFcdOlce/wAH7vYYE8W6stmRtMJkJGPTrXpVFDhF7oJ0KdR3kjkR8NdNh8FT+G7d5Ibafl5urlsg5/St7Q9Gi0PSLSwjPmpbxiMOwGTitCimopbFxpQg7xXS3yMrxRoEXijQrvS5pGhjuFCl0HI5B/pUugaQmgaNZ6dG7SR20YjV26kCtCinZXuVyR5ue2uxzdp4Jt7Txpd+IxcSNPcRCIwkDaAAB/SneM/BsXjS2trW5upYbWKUSvFGB+9x0B9q6Kilyq1ifZQ5XG2jOZu/ht4burKW3/se0i3oU8yOIB146g+tV4/h9EPA8vhmS+mltmG1ZmA3quQcfpXXUUuSPYXsaf8AL0seaW/wZe0iWKDxPqkUa8BEfAFdv4b0RvD+lR2T3k9+ysT59wcucmtSihQjHYmnQp0neCCiiirOgKKKKACiiigAooooAKKKKACvMbv4I211q0t8dSlVnmM23yxgc5xXp1Fb0q9Shd03a5z1sPSxFlUV7BRRRWB0BXnvx4+EMHxy+G994RudQk0uK6kjkNzEgdl2MG6H6V6FRWlOpKlNVIOzWqE0mrM4vwz8NofDfwmtPA6XrzQ2+mHTRdsgDEFCu7HrzXnXgL9kbw74W+B2rfDLVL6fXNJ1Gd52uHQRSRucFWXHQqQCK95oraOKrRTUZWu7/NdSeSL6HyVF+wtqOqWmmeHvEvxP1rXPAumyrJb6G6BBheils9Mce3bFehfFT9mGLxh4h0LxJ4T8S3vgbxDo1qLK2uLFQ8RhAwqNGeOBxXudFbyzDEykpOW1+itrvpazv1uT7OKVrHzRo/7Mo+G2lfETxrrniO88Y+M9W0a4hl1C4iWPC+SRhVXvhVH0FeC/srfs6+K/iJ8Cp5dJ+IGr+DrHU764t9S0pYcxzKpChlzgqSvBx1r9ECAQQRkHtSJGsa4RQo9FGK6I5pXjCUd22tbLRLpa1v8AIl0oto+fPEn7Gvh7VPgTpXwy03U7jS7GyvFvnvRGHlnlGdzMOnOfwAAq98a/2VbP4v2vg6SPxHfeH9W8MRiO1v7NQWOAuGx2IKggivd6K5Vj8TGSkp6pt/N7/eX7OO1j5r8V/skaxfeNtH8Z+HfiJqOieLbbT00+81OSBJ2u1VdpchsgMR160z4f/sd3ngX4p6h4xbx7qWqvqlnLBqMdzGA91I6lSzEcbQTkLjjAr6Xoq/7RxPLyc2lrbLbtt93YXs43vY8v/Z5+B1t8APA0/hu11OXVo5b2W98+aMIQXCjbgem2vUKKK4qtWdabqVHdvc0SUVZBRRRWQwry79pHVrrRvhhNcWl9Jpzm+tI3uIrlrcqjTKGzIvKDBOTXqNMlhjnQpKiyIequMg0AfI2k/HHxB4O8Kamlnqiai39pTizub6Zr2BokgDlI52K7/m45yewzXWW37QPiy51K3uo7Owl0v7Vp1q9okbGaQ3Nr5xKvnAw3A4719EGwtmjSM28RRDuVSgwp9QO1KbG3MZTyIwp7BQO2KAPk/Wf2gPFms6DiG4trm8NvaagbTSVeG4glN2qNaOWOM4+U9Peuhvf2jPEC6fp1ys2lWc7WDXklncwP5lzcC4MTWUfPEiADJ5JJBxivaPCnwr8PeDdQuL6wgnkupk8nzLy5ecxx7twRN5OF3HNdM9hayMjNbQsyMXUlASreo9D70AeEfBj4p67rHxG1Tw7q4e1sWnvZ7SW8Jd7plkAMUZzhRECMg8nPHArhrvxnqUHjLWzpXijVbnxlH4vSztNAF28kMlkXUSBoDkKgQud3GMDmvrQW8QYMIkDAkg7RkE9TTVtIEmMywxrKesgQBj+NAHzhd/tLa1Jpc32JdLbUrfT7me5jl3BbeZLoRKrn+H5DnB9skCuc1/43eJ9a0g6jp+oCwvotInle6QMIQY7pELBNxQ/KT83PfBr6w+wWv7z/AEaL95nf8g+bPXPrSrYWyRCNbeJYwuwIEAAX0x6UAeC/tA+MtZ8L6x8PNSsNTuEtITLe3yWbERXUKIpbco+8uCSBXmnhr44eN/B1jqkdxc/a573V5pvtusOWhtVNtHMluuSAufMwBnscAmvshreJwoaJGCjABUHA9KZLYW0yFJLeKRCwYqyAjI6H60AfJniv47+KvEX2XzLuDw/LBqkcD6LbtIl3JF9mMnmlwR+6Zjgcdhzmul8JfHbXDLp1rPdafZwwWlofsF4ks15fK9uZHljYEkhSMZIPQ5Ir6OaxtnlMrW8TSEBS5QZIHQZo+xW4lWX7PF5irsV9gyF9AfT2oA+XfD3x18R+O9W0K1muYoY08RaYPO08mMTQTJKWjcBjkZUZB/EVe+Oniq98O/Ea6ujr12I7WC2e20uzvntbhGL/ADGKIjZdFuhU5x04r6TisLWDHl20UeDkbUAwadNZW9xLHLLBFJLGco7oCV+h7UAfMt7+0r4vS88QiHTLCL7K80cVncAia22zIiNKAckMGz0HbGa6nxH8UvF+j+JbzwhdW1rPfHTzqQvrZHjjNqsDeaRzlWEoAHPQivcPsVuZJJPs8XmSAB32DLY6ZPepGhjZ9zIpbG3cRzj0oA+btE+PPiFLi3s1FjGbTTrN4tLuhLJe6n5lr5rSRNzkBvlyQeQcmsSD9p7xnLol1ceRoxw1s32rdgQeYHLwsN23eNoxuZT14zivqkWduJklEEYlRdivsG5V9AewqM6XZmGSI2kBikbe6eWu1j6kY5NAGR8PvEb+L/BOi6zIAJL22SZsIUGSOcA8iuhpFVUUKoCqBgADAFLQAVyfxXvtU0z4beJLrRo/M1SGxleAZIO7b1HuBk/hXWUyRN6lSAQeCD3FVGXLJSfQD8C7+4nu765munaS5kkZ5Xk+8WJJJOe+c1CDg1+yHib9jX4ReL9butW1Hwhbm9uX3ytBNJEpPrtVgB+VZf8Awwf8Ff8AoUR/4GTf/F1+hx4jwvKrwZNj8lLOfgGt2znyo61+p6fsJ/BaPkeER/4GTf8AxdWE/Yh+Dkf3fCgH/b3N/wDFVL4hwr+yzgrYZ1Nj8xbKfpW3aTlSDX6TJ+xd8IU+74XA/wC3ub/4qpl/Y6+E6AAeGf8Aybm/+KrJ59hn9lnj1Mrqy2aPzzsrjpzXR2FxyK+70/ZG+FseNvhzH/b1N/8AFVYT9lP4aR/d8Pkf9vUv/wAVWDzvDvozz55LiH1R8VWNweK6Ozl3oBX11H+zJ8PIvu6GR/28yf8AxVWI/wBnTwHH93RiP+3iT/4queWb0H0ZyyyDFPZr7z5GB2HJGe1XdFubuz1iymsNxvElUxBOpbPAr6xP7Pngf/oEH/wIk/8Aiq0tA+D3hTw1qC3thpKJcKMK7uzlfpuJxWUs1otO0WKHD+KUk20jqtOklksLd512zNGpdcdGxz+tS3f/AB6T+vlt/KpFBApHQSKykZVgQa+WerufoUVypI/Kn4eTeMD4r+HMd3baUvgkfE7UDaTRM321rjLbg4zt2YzjFdh+02l02hftFSaykY1AeJ9DFqzqvmi348vb3xX23Y/s2/D7TodJit9BCR6Vq8uuWg+0SHy7yTO+T73Ocng8e1UPHH7Kfw2+Inj5PGOvaE97reYWlb7XKsM/lf6vzIgwR9vbIpFHz5+1pHJouu/8Jto974Z8Q3GieEvI17wVra/vbrT2cMZY26qQfTr3qf4zat4h8aab8Brv4VeH9LlvdW0u/FppmtymOCG3ktYwckc7lB4FfQHxV/ZZ+G/xo1yz1jxXoTXuoWlsbOOWG7lgDQk5MbBGAZc9jmuyHw28OpqHhy9j02OGfw7HJDpnlEqtujqFZQoODkKBzQB812PwfuPgT8Fvgj4OvLtb29s/Ftk9xKv3RI/mMwX2BOBXpnxFt4m/af8AhWTFGSdO1UklQSeIa9U8S+DdK8Xf2X/atr9p/sy8jv7X5yvlzpna3B5xk8Gk1HwXpOreKNK8Q3VqJNX0uOWK0uN5HlrJt3jAODnaOvpQB+avxv8AipbWn/BRPTfEuoRajBbeGdRstBimtLdmtpUkDFxJKPlDbmX5a+pNJIb/AIKGa4w6HwbbHP8A21avUZ/2aPh5c6Pqelz6CJ7PUdWXXLlZJ5GZrwEESBi2RggcA49qk8U/s5+CfGHxCtfG99Z3sXia3hjt1vbLUZ7fdEjblRlRwGGT0IOaAOp+JO7/AIV74m8vO/8As2427eufLbpXxD+yV49/sbxD8EfDc2gaJdR6l4duZLfVkc/2hbuJf3qOoONp46jPFffzwiSJo3UMjDaQe4rx/wCHP7JPwy+FPj698ZeHNANrrtzG0fnS3EkqxKzbmEasxCZPpigD42vYfEvi79qbQ/CepWdnpngn/hPb/VrLXYCftMt1Cq7rd+yg549a0v2y4fDr3f7QT3hRddEGh+SQAZfL3cY9t3WvtPVv2e/A2uPayXmjb3tdZbX4mW4kUrenrJkN+nT2rI+In7J/wz+KnjWLxX4k8Pm+1hRGsjrcyxxzrGcosqKwVwDyARQB8yftL6haWHxe0Bru5itg/wAM71VMzhcnb0Ge9cj8Wf7ff9n39kseFrSyv/ED3sa2VvqL7IJHMAADnsK+z/jN+y38Ofj6NJ/4TPQF1B9L+W1kjleJkTjMeVIypx0NburfA/wZrUHg+C50WMweEp1uNGjjkZFtXVQoIAIzwBwc0Acz+yd8Jta+C3wY03w54imtJdZ+0T3lyLH/AFKPK5cop7gZxmvY6KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKSlooAKKKKVgEwKCM0tFMBNtGKWigApMe9LRSsAgHrRS0UwEox6UtFACYNApaKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9k=" alt="PSG - Premium Social Hospital Group" class="header-logo">
+    <div class="header-title">
+      <h1>Hospital Survey on Patient Safety</h1>
+      <p>แบบสำรวจวัฒนธรรมความปลอดภัยของผู้ป่วย</p>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-inner">
+      <div class="progress-info">
+        <span class="progress-step-label" id="stepLabel">ขั้นตอน 1 จาก 10</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="survey-main">
+
+  <!-- STEP 0: INTRO -->
+  <div class="step-panel active" id="step-0">
+    <div class="card intro-card">
+      <h2>🏥 Hospital Survey on Patient Safety</h2>
+      <p>แบบสอบถามนี้เป็นการสอบถามความเห็นของท่านเกี่ยวกับประเด็นเรื่อง<strong>ความปลอดภัยสำหรับผู้ป่วย</strong> ความผิดพลั้งทางการแพทย์ และการรายงานเหตุการณ์ในโรงพยาบาลของท่าน ซึ่งจะใช้เวลาประมาณ <strong>10–15 นาที</strong> หากมีข้อคำถามที่ไม่เกี่ยวข้อง/ไม่ทราบ กรุณาเลือกคำตอบ "ไม่เกี่ยวข้อง/ไม่ทราบ"</p>
+      <div class="definition-box">
+        <strong>📌 นิยามสำคัญ</strong>
+        <strong>"เหตุการณ์" (Patient Safety Event)</strong> หมายถึง เหตุการณ์ที่เกี่ยวข้องกับการดูแล ได้แก่ ความผิดพลั้ง (error), ความผิดพลาด (mistake), อุบัติการณ์ (incident) ไม่ว่าจะส่งผลต่อผู้ป่วยหรือไม่ก็ตาม<br><br>
+        <strong>"ความปลอดภัยของผู้ป่วย" (Patient Safety)</strong> หมายถึง การหลีกเลี่ยงหรือการป้องกันการบาดเจ็บต่อผู้ป่วยหรือเหตุการณ์ไม่พึงประสงค์ที่เกิดจากกระบวนการดูแลผู้ป่วย
+      </div>
+    </div>
+    <div class="nav-bar" style="justify-content:flex-end;">
+      <button class="btn btn-primary" onclick="goNext()">เริ่มทำแบบสำรวจ →</button>
+    </div>
+  </div>
+
+  <!-- STEP 1: ข้อมูลทั่วไป -->
+  <div class="step-panel" id="step-1">
+    <div class="card">
+      <div class="section-label"><span class="section-badge">ข้อมูลพื้นฐาน</span></div>
+      <h2 class="card-title">ข้อมูลของท่าน</h2>
+      <p class="card-subtitle">กรุณากรอกข้อมูลทั่วไปเกี่ยวกับตัวท่าน ข้อมูลทั้งหมดจะถูกเก็บเป็นความลับ</p>
+
+      <div class="field-group">
+        <label class="field-label required">รหัสพนักงาน</label>
+        <input type="text" class="field-input" id="employee-id" placeholder="กรุณาระบุรหัสพนักงานของท่าน">
+        <div class="error-msg" id="err-employee">กรุณากรอกรหัสพนักงาน</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label required">โรงพยาบาล</label>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="hospital" value="PTN"><span>PTN – รพ.พญาไท นวมินทร์</span></label>
+          <label class="radio-option"><input type="radio" name="hospital" value="PTS"><span>PTS – รพ.พญาไท ศรีราชา</span></label>
+          <label class="radio-option"><input type="radio" name="hospital" value="PS2"><span>PS2 – รพ.พญาไท ศรีราชา 2</span></label>
+          <label class="radio-option"><input type="radio" name="hospital" value="PTW"><span>PTW – รพ.พญาไท บ่อวิน</span></label>
+          <label class="radio-option"><input type="radio" name="hospital" value="PLC"><span>PLC – รพ.เปาโล โชคชัย 4</span></label>
+          <label class="radio-option"><input type="radio" name="hospital" value="PLK"><span>PLK – รพ.เปาโล เกษตร</span></label>
+          <label class="radio-option"><input type="radio" name="hospital" value="PLS"><span>PLS – รพ.เปาโล สมุทรปราการ</span></label>
+          <label class="radio-option"><input type="radio" name="hospital" value="PLD"><span>PLD – รพ.เปาโล พระประแดง</span></label>
+        </div>
+        <div class="error-msg" id="err-hospital">กรุณาเลือกโรงพยาบาล</div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goPrev()">← ย้อนกลับ</button>
+      <button class="btn btn-primary" onclick="goNext()">ถัดไป →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: ตำแหน่งงาน -->
+  <div class="step-panel" id="step-2">
+    <div class="card">
+      <div class="section-label"><span class="section-badge">ตำแหน่งงาน</span></div>
+      <h2 class="card-title">1. ท่านมีตำแหน่งอะไรในโรงพยาบาลนี้</h2>
+      <p class="card-subtitle">กรุณาเลือกเพียง 1 คำตอบที่ตรงกับตำแหน่งของท่านมากที่สุด</p>
+      <div class="field-group">
+        <div class="radio-group" id="job-group">
+          <div style="font-weight:600; color:var(--primary); font-size:0.85rem; padding:6px 0 2px; text-transform:uppercase; letter-spacing:.5px;">กลุ่มงานพยาบาล</div>
+          <label class="radio-option"><input type="radio" name="job_position" value="ACN (Advance Clinical Nurse)"><span>ACN – Advance Clinical Nurse</span></label>
+          <label class="radio-option"><input type="radio" name="job_position" value="CNS (Clinical Nurse Specialist)"><span>CNS – Clinical Nurse Specialist</span></label>
+          <label class="radio-option"><input type="radio" name="job_position" value="RN (Registered Nurse)"><span>RN – Registered Nurse</span></label>
+          <label class="radio-option"><input type="radio" name="job_position" value="PN (Practical Nurse)"><span>PN – Practical Nurse</span></label>
+          <label class="radio-option"><input type="radio" name="job_position" value="PA/NA (Patient Assistant/Nurse Aid)"><span>PA / NA – Patient Assistant / Nurse Aid</span></label>
+          <div style="font-weight:600; color:var(--primary); font-size:0.85rem; padding:10px 0 2px; text-transform:uppercase; letter-spacing:.5px;">กลุ่มแพทย์</div>
+          <label class="radio-option"><input type="radio" name="job_position" value="แพทย์"><span>แพทย์</span></label>
+          <div style="font-weight:600; color:var(--primary); font-size:0.85rem; padding:10px 0 2px; text-transform:uppercase; letter-spacing:.5px;">กลุ่มงานทางคลินิกอื่นๆ</div>
+          <label class="radio-option"><input type="radio" name="job_position" value="นักกำหนดอาหาร"><span>นักกำหนดอาหาร</span></label>
+          <label class="radio-option"><input type="radio" name="job_position" value="เภสัชกร/ผู้ช่วยเภสัชกร"><span>เภสัชกร / ผู้ช่วยเภสัชกร</span></label>
+          <label class="radio-option"><input type="radio" name="job_position" value="นักกายภาพบำบัด/อาชีวบำบัด/วจีบำบัด"><span>นักกายภาพบำบัด / อาชีวบำบัด / วจีบำบัด</span></label>
+          <label class="radio-option"><input type="radio" name="job_position" value="นักจิตวิทยา"><span>นักจิตวิทยา</span></label>
+          <label class="radio-option"><input type="radio" name="job_position" value="เทคนิคการแพทย์/เทคนิเชี่ยน/รังสีการแพทย์/รังสีเทคนิค"><span>เทคนิคการแพทย์ / เทคนิเชี่ยน / รังสีการแพทย์ / รังสีเทคนิค</span></label>
+          <div style="font-weight:600; color:var(--primary); font-size:0.85rem; padding:10px 0 2px; text-transform:uppercase; letter-spacing:.5px;">กลุ่มหัวหน้างาน / ผู้จัดการ / ทีมนำ</div>
+          <label class="radio-option"><input type="radio" name="job_position" value="หัวหน้างาน/ผู้จัดการ/ทีมนำทางคลินิก"><span>หัวหน้างาน / ผู้จัดการ / ทีมนำทางคลินิก</span></label>
+          <label class="radio-option"><input type="radio" name="job_position" value="ทีมบริหาร รพ. (ผู้จัดการส่วน ผู้อำนวยการฝ่ายขึ้นไป)"><span>ทีมบริหาร รพ. (ผู้จัดการส่วน / ผู้อำนวยการฝ่ายขึ้นไป)</span></label>
+          <div style="font-weight:600; color:var(--primary); font-size:0.85rem; padding:10px 0 2px; text-transform:uppercase; letter-spacing:.5px;">กลุ่มงานสนับสนุน</div>
+          <label class="radio-option"><input type="radio" name="job_position" value="สิ่งแวดล้อม"><span>สิ่งแวดล้อม</span></label>
+          <label class="radio-option"><input type="radio" name="job_position" value="โภชนาการ"><span>โภชนาการ</span></label>
+          <label class="radio-option"><input type="radio" name="job_position" value="แม่บ้าน/สิ่งแวดล้อมในโรงพยาบาล"><span>แม่บ้าน / สิ่งแวดล้อมในโรงพยาบาล</span></label>
+          <label class="radio-option"><input type="radio" name="job_position" value="เทคโนโลยีสารสนเทศ/เวชระเบียน/เวชสถิติ (สนับสนุน)"><span>เทคโนโลยีสารสนเทศ / เวชระเบียน / เวชสถิติ</span></label>
+          <label class="radio-option"><input type="radio" name="job_position" value="รักษาความปลอดภัย"><span>รักษาความปลอดภัย</span></label>
+          <label class="radio-option"><input type="radio" name="job_position" value="รับส่งผู้ป่วย/ยานพาหนะ"><span>รับส่งผู้ป่วย / ยานพาหนะ</span></label>
+          <label class="radio-option"><input type="radio" name="job_position" value="ธุรการหน่วยงาน/เลขานุการ/ต้อนรับ/เจ้าหน้าที่ รพ."><span>ธุรการหน่วยงาน / เลขานุการ / ต้อนรับ / เจ้าหน้าที่ รพ.</span></label>
+          <div style="font-weight:600; color:var(--primary); font-size:0.85rem; padding:10px 0 2px; text-transform:uppercase; letter-spacing:.5px;">กลุ่มงานอื่น</div>
+          <label class="radio-option"><input type="radio" name="job_position" value="อื่นๆ"><span>อื่นๆ (โปรดระบุในช่องหมายเหตุ Section H)</span></label>
+        </div>
+        <div class="error-msg" id="err-job">กรุณาเลือกตำแหน่งงาน</div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goPrev()">← ย้อนกลับ</button>
+      <button class="btn btn-primary" onclick="goNext()">ถัดไป →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: หน่วยงาน -->
+  <div class="step-panel" id="step-3">
+    <div class="card">
+      <div class="section-label"><span class="section-badge">หน่วยงาน</span></div>
+      <h2 class="card-title">2. หน่วยงาน/พื้นที่ปฏิบัติงานของท่าน</h2>
+      <p class="card-subtitle">ให้ท่านนึกถึงหน่วยงานของท่านว่าเป็นพื้นที่ปฏิบัติงาน แผนก หรือพื้นที่ทางคลินิก ว่าหน่วยงาน/พื้นที่ปฏิบัติงานใดที่ท่านใช้เวลาในการทำงานมากที่สุด (กรุณาเลือกเพียง 1 คำตอบ)</p>
+      <div class="field-group">
+        <div class="radio-group" id="area-group">
+          <label class="radio-option"><input type="radio" name="work_area" value="ทำงานในหลายหน่วยงาน/ไม่มีหน่วยงานเฉพาะ"><span>ทำงานในหลายหน่วยงาน / ไม่มีหน่วยงานเฉพาะ</span></label>
+          <div style="font-weight:600; color:var(--primary); font-size:0.85rem; padding:10px 0 2px; text-transform:uppercase; letter-spacing:.5px;">หน่วยงานอายุรกรรม/ศัลยกรรม</div>
+          <label class="radio-option"><input type="radio" name="work_area" value="ทั้งอายุรกรรม/ศัลยกรรม"><span>ทั้งอายุรกรรม/ศัลยกรรม</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="อายุรกรรม"><span>อายุรกรรม</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ศัลยกรรม"><span>ศัลยกรรม</span></label>
+          <div style="font-weight:600; color:var(--primary); font-size:0.85rem; padding:10px 0 2px; text-transform:uppercase; letter-spacing:.5px;">หน่วยงานดูแลผู้ป่วย</div>
+          <label class="radio-option"><input type="radio" name="work_area" value="ห้องฉุกเฉิน/ห้องสังเกตอาการ"><span>ห้องฉุกเฉิน / ห้องสังเกตอาการ</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ผู้ป่วยวิกฤต"><span>ผู้ป่วยวิกฤต</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ห้องคลอด/สูตินรีเวชกรรม"><span>ห้องคลอด / สูตินรีเวชกรรม</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="มะเร็ง/โลหิตวิทยา"><span>มะเร็ง / โลหิตวิทยา</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ศูนย์กุมารเวชกรรม (รวม NICU, PICU)"><span>ศูนย์กุมารเวชกรรม (รวม NICU, PICU)</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ศูนย์หัวใจ"><span>ศูนย์หัวใจ</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ศูนย์ทางเดินอาหาร"><span>ศูนย์ทางเดินอาหาร</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ศูนย์ทางเดินหายใจ"><span>ศูนย์ทางเดินหายใจ</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ศูนย์เบาหวานและต่อมไร้ท่อ"><span>ศูนย์เบาหวานและต่อมไร้ท่อ</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ศูนย์ศัลยกรรมกระดูกและกล้ามเนื้อ"><span>ศูนย์ศัลยกรรมกระดูกและกล้ามเนื้อ</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ศูนย์ ตา หู คอ จมูก"><span>ศูนย์ ตา หู คอ จมูก</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ศูนย์ศัลยกรรมความงาม"><span>ศูนย์ศัลยกรรมความงาม</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ศูนย์สมองและระบบประสาท"><span>ศูนย์สมองและระบบประสาท</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ศูนย์ทันตกรรม"><span>ศูนย์ทันตกรรม</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ศูนย์สุขภาพ"><span>ศูนย์สุขภาพ</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="จิตวิทยา/สุขภาพจิต"><span>จิตวิทยา / สุขภาพจิต</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="เวชศาสตร์ฟื้นฟู/กายภาพบำบัด"><span>เวชศาสตร์ฟื้นฟู / กายภาพบำบัด</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ไตเทียม"><span>ไตเทียม</span></label>
+          <div style="font-weight:600; color:var(--primary); font-size:0.85rem; padding:10px 0 2px; text-transform:uppercase; letter-spacing:.5px;">หน่วยงานบริการผ่าตัด</div>
+          <label class="radio-option"><input type="radio" name="work_area" value="วิสัญญี"><span>วิสัญญี</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ห้องผ่าตัด"><span>ห้องผ่าตัด</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="ศูนย์ส่องกล้องทางเดินอาหาร"><span>ศูนย์ส่องกล้องทางเดินอาหาร</span></label>
+          <div style="font-weight:600; color:var(--primary); font-size:0.85rem; padding:10px 0 2px; text-transform:uppercase; letter-spacing:.5px;">หน่วยงานบริการทางคลินิก</div>
+          <label class="radio-option"><input type="radio" name="work_area" value="ห้องปฏิบัติการ"><span>ห้องปฏิบัติการ</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="เภสัชกรรม"><span>เภสัชกรรม</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="รังสีวิทยา/รังสีวินิจฉัย"><span>รังสีวิทยา / รังสีวินิจฉัย</span></label>
+          <div style="font-weight:600; color:var(--primary); font-size:0.85rem; padding:10px 0 2px; text-transform:uppercase; letter-spacing:.5px;">หน่วยงานบริหารจัดการ</div>
+          <label class="radio-option"><input type="radio" name="work_area" value="บริหารทั่วไป"><span>บริหารทั่วไป</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="การเงิน/บัญชี/นิติการ"><span>การเงิน / บัญชี / นิติการ</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="บริหารทรัพยากรทางการแพทย์"><span>บริหารทรัพยากรทางการแพทย์</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="บริหารทรัพยากรบุคคล/พัฒนาทรัพยากรบุคคล"><span>บริหารทรัพยากรบุคคล / พัฒนาทรัพยากรบุคคล</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="เทคโนโลยีสารสนเทศ/เวชระเบียน/เวชสถิติ (บริหาร)"><span>เทคโนโลยีสารสนเทศ / เวชระเบียน / เวชสถิติ</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="บริหารคุณภาพ/บริหารความเสี่ยง/ความปลอดภัยผู้ป่วย"><span>บริหารคุณภาพ / บริหารความเสี่ยง / ความปลอดภัยผู้ป่วย</span></label>
+          <div style="font-weight:600; color:var(--primary); font-size:0.85rem; padding:10px 0 2px; text-transform:uppercase; letter-spacing:.5px;">หน่วยงานสนับสนุนบริการ</div>
+          <label class="radio-option"><input type="radio" name="work_area" value="ต้อนรับ/ลงทะเบียน/ตรวจสอบสิทธิ์"><span>ต้อนรับ / ลงทะเบียน / ตรวจสอบสิทธิ์</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="โภชนาการ/กำหนดอาหาร"><span>โภชนาการ / กำหนดอาหาร</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="แม่บ้าน/สิ่งแวดล้อมในโรงพยาบาล (สนับสนุน)"><span>แม่บ้าน / สิ่งแวดล้อมในโรงพยาบาล</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="รักษาความปลอดภัย (สนับสนุน)"><span>รักษาความปลอดภัย</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="รับส่งผู้ป่วย/ยานพาหนะ (สนับสนุน)"><span>รับส่งผู้ป่วย / ยานพาหนะ</span></label>
+          <label class="radio-option"><input type="radio" name="work_area" value="อื่นๆ (หน่วยงาน)"><span>อื่นๆ (โปรดระบุในช่อง Section H)</span></label>
+        </div>
+        <div class="error-msg" id="err-area">กรุณาเลือกหน่วยงาน/พื้นที่ปฏิบัติงาน</div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goPrev()">← ย้อนกลับ</button>
+      <button class="btn btn-primary" onclick="goNext()">ถัดไป →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: SECTION A -->
+  <div class="step-panel" id="step-4">
+    <div class="card">
+      <div class="section-label"><span class="section-badge">Section A</span></div>
+      <h2 class="card-title">หน่วยงาน / พื้นที่ปฏิบัติงานของท่าน</h2>
+      <p class="card-subtitle">โปรดระบุความคิดเห็นว่าท่านเห็นด้วยหรือไม่เห็นด้วยกับข้อความเกี่ยวกับหน่วยงาน/พื้นที่ปฏิบัติงานของท่าน</p>
+      <div class="info-note">💡 <strong>คิดถึงหน่วยงาน/พื้นที่ปฏิบัติงานของท่าน</strong> แล้วเลือกคำตอบที่ตรงกับความเป็นจริงมากที่สุด</div>
+      <div class="likert-wrap">
+        <table class="likert-table" id="tableA">
+          <thead>
+            <tr>
+              <th>ข้อความ</th>
+              <th>ไม่เห็นด้วย<br>อย่างยิ่ง</th>
+              <th>ไม่เห็นด้วย</th>
+              <th>ไม่แน่ใจ</th>
+              <th>เห็นด้วย</th>
+              <th>เห็นด้วย<br>อย่างยิ่ง</th>
+              <th>ไม่เกี่ยวข้อง/<br>ไม่ทราบ</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyA"></tbody>
+        </table>
+      </div>
+      <div class="error-msg" id="err-secA">กรุณาตอบคำถามทุกข้อในส่วนนี้</div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goPrev()">← ย้อนกลับ</button>
+      <button class="btn btn-primary" onclick="goNext()">ถัดไป →</button>
+    </div>
+  </div>
+
+  <!-- STEP 5: SECTION B -->
+  <div class="step-panel" id="step-5">
+    <div class="card">
+      <div class="section-label"><span class="section-badge">Section B</span></div>
+      <h2 class="card-title">หัวหน้างาน ผู้จัดการ หรือทีมนำทางคลินิก</h2>
+      <p class="card-subtitle">โปรดระบุความคิดเห็นว่าท่านเห็นด้วยหรือไม่เห็นด้วยกับข้อความเกี่ยวกับหัวหน้างาน ผู้จัดการ หรือทีมนำทางคลินิก</p>
+      <div class="info-note">💡 <strong>คิดถึงหัวหน้างาน ผู้จัดการ หรือทีมนำทางคลินิก</strong> ในหน่วยงานของท่าน</div>
+      <div class="likert-wrap">
+        <table class="likert-table" id="tableB">
+          <thead>
+            <tr>
+              <th>ข้อความ</th>
+              <th>ไม่เห็นด้วย<br>อย่างยิ่ง</th>
+              <th>ไม่เห็นด้วย</th>
+              <th>ไม่แน่ใจ</th>
+              <th>เห็นด้วย</th>
+              <th>เห็นด้วย<br>อย่างยิ่ง</th>
+              <th>ไม่เกี่ยวข้อง/<br>ไม่ทราบ</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyB"></tbody>
+        </table>
+      </div>
+      <div class="error-msg" id="err-secB">กรุณาตอบคำถามทุกข้อในส่วนนี้</div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goPrev()">← ย้อนกลับ</button>
+      <button class="btn btn-primary" onclick="goNext()">ถัดไป →</button>
+    </div>
+  </div>
+
+  <!-- STEP 6: SECTION C -->
+  <div class="step-panel" id="step-6">
+    <div class="card">
+      <div class="section-label"><span class="section-badge">Section C</span></div>
+      <h2 class="card-title">การสื่อสาร</h2>
+      <p class="card-subtitle">สิ่งต่อไปนี้เกิดขึ้นในหน่วยงาน/พื้นที่ปฏิบัติงานของท่านบ่อยเพียงใด</p>
+      <div class="likert-wrap">
+        <table class="likert-table" id="tableC">
+          <thead>
+            <tr>
+              <th>ข้อความ</th>
+              <th>ไม่เคย</th>
+              <th>นานๆ ครั้ง</th>
+              <th>บางครั้ง</th>
+              <th>เป็น<br>ส่วนใหญ่</th>
+              <th>บ่อยครั้ง</th>
+              <th>ไม่เกี่ยวข้อง/<br>ไม่ทราบ</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyC"></tbody>
+        </table>
+      </div>
+      <div class="error-msg" id="err-secC">กรุณาตอบคำถามทุกข้อในส่วนนี้</div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goPrev()">← ย้อนกลับ</button>
+      <button class="btn btn-primary" onclick="goNext()">ถัดไป →</button>
+    </div>
+  </div>
+
+  <!-- STEP 7: SECTION D -->
+  <div class="step-panel" id="step-7">
+    <div class="card">
+      <div class="section-label"><span class="section-badge">Section D</span></div>
+      <h2 class="card-title">การรายงานเหตุการณ์</h2>
+      <p class="card-subtitle">สิ่งต่อไปนี้เกิดขึ้นในหน่วยงาน/พื้นที่ปฏิบัติงานของท่านบ่อยเพียงใด</p>
+      <div class="likert-wrap">
+        <table class="likert-table" id="tableD12">
+          <thead>
+            <tr>
+              <th>ข้อความ</th>
+              <th>ไม่เคย</th>
+              <th>นานๆ ครั้ง</th>
+              <th>บางครั้ง</th>
+              <th>เป็น<br>ส่วนใหญ่</th>
+              <th>บ่อยครั้ง</th>
+              <th>ไม่เกี่ยวข้อง/<br>ไม่ทราบ</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyD12"></tbody>
+        </table>
+      </div>
+      <div class="field-group" style="margin-top:28px;">
+        <label class="field-label required">3. ในช่วง 12 เดือนที่ผ่านมา ท่านมีการรายงานเหตุการณ์จำนวนเท่าไร</label>
+        <div class="d3-options" id="d3options">
+          <label class="d3-option"><input type="radio" name="D3" value="ไม่มีรายงาน"><span>ไม่มีรายงาน</span></label>
+          <label class="d3-option"><input type="radio" name="D3" value="1-2 รายงาน"><span>1–2 รายงาน</span></label>
+          <label class="d3-option"><input type="radio" name="D3" value="3-5 รายงาน"><span>3–5 รายงาน</span></label>
+          <label class="d3-option"><input type="radio" name="D3" value="6-10 รายงาน"><span>6–10 รายงาน</span></label>
+          <label class="d3-option"><input type="radio" name="D3" value="11 รายงานหรือมากกว่า"><span>11 รายงานขึ้นไป</span></label>
+        </div>
+        <div class="error-msg" id="err-D3">กรุณาเลือกจำนวนรายงาน</div>
+      </div>
+      <div class="error-msg" id="err-secD">กรุณาตอบคำถามทุกข้อในส่วนนี้</div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goPrev()">← ย้อนกลับ</button>
+      <button class="btn btn-primary" onclick="goNext()">ถัดไป →</button>
+    </div>
+  </div>
+
+  <!-- STEP 8: SECTION E -->
+  <div class="step-panel" id="step-8">
+    <div class="card">
+      <div class="section-label"><span class="section-badge">Section E</span></div>
+      <h2 class="card-title">ระดับความปลอดภัยของผู้ป่วย</h2>
+      <p class="card-subtitle">หน่วยงาน/พื้นที่ปฏิบัติงานของท่านมีระดับความปลอดภัยของผู้ป่วยอยู่ในระดับใด</p>
+      <div class="rating-grid" id="ratingE">
+        <label class="rating-card" onclick="selectRating(this,'E1','ดีเยี่ยม')">
+          <input type="radio" name="E1" value="ดีเยี่ยม">
+          <div class="rating-emoji">🌟</div>
+          <div>ดีเยี่ยม</div>
+        </label>
+        <label class="rating-card" onclick="selectRating(this,'E1','ดีมาก')">
+          <input type="radio" name="E1" value="ดีมาก">
+          <div class="rating-emoji">😊</div>
+          <div>ดีมาก</div>
+        </label>
+        <label class="rating-card" onclick="selectRating(this,'E1','ดี')">
+          <input type="radio" name="E1" value="ดี">
+          <div class="rating-emoji">🙂</div>
+          <div>ดี</div>
+        </label>
+        <label class="rating-card" onclick="selectRating(this,'E1','ยอมรับได้')">
+          <input type="radio" name="E1" value="ยอมรับได้">
+          <div class="rating-emoji">😐</div>
+          <div>ยอมรับได้</div>
+        </label>
+        <label class="rating-card" onclick="selectRating(this,'E1','ไม่มี')">
+          <input type="radio" name="E1" value="ไม่มี">
+          <div class="rating-emoji">😟</div>
+          <div>ไม่มี</div>
+        </label>
+      </div>
+      <div class="error-msg" id="err-secE" style="margin-top:10px;">กรุณาเลือกระดับความปลอดภัย</div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goPrev()">← ย้อนกลับ</button>
+      <button class="btn btn-primary" onclick="goNext()">ถัดไป →</button>
+    </div>
+  </div>
+
+  <!-- STEP 9: SECTION F -->
+  <div class="step-panel" id="step-9">
+    <div class="card">
+      <div class="section-label"><span class="section-badge">Section F</span></div>
+      <h2 class="card-title">โรงพยาบาลของท่าน</h2>
+      <p class="card-subtitle">โปรดระบุความคิดเห็นว่าท่านเห็นด้วยหรือไม่เห็นด้วยกับข้อความเกี่ยวกับโรงพยาบาลของท่าน</p>
+      <div class="info-note">💡 <strong>คิดถึงโรงพยาบาลของท่านโดยรวม</strong> ไม่ใช่เฉพาะหน่วยงานของท่านเท่านั้น</div>
+      <div class="likert-wrap">
+        <table class="likert-table" id="tableF">
+          <thead>
+            <tr>
+              <th>ข้อความ</th>
+              <th>ไม่เห็นด้วย<br>อย่างยิ่ง</th>
+              <th>ไม่เห็นด้วย</th>
+              <th>ไม่แน่ใจ</th>
+              <th>เห็นด้วย</th>
+              <th>เห็นด้วย<br>อย่างยิ่ง</th>
+              <th>ไม่เกี่ยวข้อง/<br>ไม่ทราบ</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyF"></tbody>
+        </table>
+      </div>
+      <div class="error-msg" id="err-secF">กรุณาตอบคำถามทุกข้อในส่วนนี้</div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goPrev()">← ย้อนกลับ</button>
+      <button class="btn btn-primary" onclick="goNext()">ถัดไป →</button>
+    </div>
+  </div>
+
+  <!-- STEP 10: SECTION G + H -->
+  <div class="step-panel" id="step-10">
+    <div class="card">
+      <div class="section-label"><span class="section-badge">Section G</span></div>
+      <h2 class="card-title">ข้อมูลพื้นฐาน</h2>
+      <p class="card-subtitle">ข้อมูลนี้จะช่วยให้เราสามารถวิเคราะห์และนำผลไปพัฒนาได้อย่างตรงจุด</p>
+
+      <div class="field-group">
+        <label class="field-label required">G1. ท่านทำงานในโรงพยาบาลแห่งนี้มานานเท่าไร</label>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="G1" value="น้อยกว่า 1 ปี"><span>น้อยกว่า 1 ปี</span></label>
+          <label class="radio-option"><input type="radio" name="G1" value="1-5 ปี"><span>1 – 5 ปี</span></label>
+          <label class="radio-option"><input type="radio" name="G1" value="6-10 ปี"><span>6 – 10 ปี</span></label>
+          <label class="radio-option"><input type="radio" name="G1" value="11 ปีหรือมากกว่า"><span>11 ปีหรือมากกว่า</span></label>
+        </div>
+        <div class="error-msg" id="err-G1">กรุณาเลือกคำตอบ</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label required">G2. ท่านทำงานในหน่วยงาน/พื้นที่ปฏิบัติงานปัจจุบันมานานเท่าไร</label>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="G2" value="น้อยกว่า 1 ปี"><span>น้อยกว่า 1 ปี</span></label>
+          <label class="radio-option"><input type="radio" name="G2" value="1-5 ปี"><span>1 – 5 ปี</span></label>
+          <label class="radio-option"><input type="radio" name="G2" value="6-10 ปี"><span>6 – 10 ปี</span></label>
+          <label class="radio-option"><input type="radio" name="G2" value="11 ปีหรือมากกว่า"><span>11 ปีหรือมากกว่า</span></label>
+        </div>
+        <div class="error-msg" id="err-G2">กรุณาเลือกคำตอบ</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label required">G3. โดยทั่วไป ท่านทำงานสัปดาห์ละกี่ชั่วโมงในโรงพยาบาลนี้</label>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="G3" value="น้อยกว่า 30 ชั่วโมงต่อสัปดาห์"><span>น้อยกว่า 30 ชั่วโมงต่อสัปดาห์</span></label>
+          <label class="radio-option"><input type="radio" name="G3" value="30-40 ชั่วโมงต่อสัปดาห์"><span>30 – 40 ชั่วโมงต่อสัปดาห์</span></label>
+          <label class="radio-option"><input type="radio" name="G3" value="มากกว่า 40 ชั่วโมงต่อสัปดาห์"><span>มากกว่า 40 ชั่วโมงต่อสัปดาห์</span></label>
+        </div>
+        <div class="error-msg" id="err-G3">กรุณาเลือกคำตอบ</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label required">G4. ในตำแหน่งงานของท่าน ท่านมีปฏิสัมพันธ์หรือสัมผัสโดยตรงกับผู้ป่วยหรือไม่</label>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="G4" value="ใช่"><span>ใช่</span></label>
+          <label class="radio-option"><input type="radio" name="G4" value="ไม่ใช่"><span>ไม่ใช่</span></label>
+        </div>
+        <div class="error-msg" id="err-G4">กรุณาเลือกคำตอบ</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="section-label"><span class="section-badge" style="background:var(--accent);">Section H</span></div>
+      <h2 class="card-title">ความคิดเห็นของท่าน</h2>
+      <p class="card-subtitle">กรุณาแสดงความคิดเห็นเกี่ยวกับความปลอดภัยของผู้ป่วย ความผิดพลั้ง หรือการรายงานเหตุการณ์ในโรงพยาบาลอย่างอิสระ (ไม่บังคับ)</p>
+      <textarea class="survey-textarea" id="H_comment" placeholder="กรุณาแสดงความคิดเห็นของท่านที่นี่..."></textarea>
+    </div>
+
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goPrev()">← ย้อนกลับ</button>
+      <button class="btn btn-submit" onclick="submitSurvey()">✅ ส่งแบบสำรวจ</button>
+    </div>
+  </div>
+
+  <!-- STEP 11: THANK YOU -->
+  <div class="step-panel" id="step-11">
+    <div class="card thankyou-card">
+      <div class="thankyou-icon">🙏</div>
+      <h2>ขอขอบคุณสำหรับการตอบแบบสำรวจ</h2>
+      <p>ความคิดเห็นของท่านมีคุณค่าอย่างยิ่งต่อการพัฒนาวัฒนธรรมความปลอดภัยของผู้ป่วยในโรงพยาบาลของเรา ทีมงานจะนำข้อมูลไปวิเคราะห์และดำเนินการปรับปรุงต่อไป</p>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-export" onclick="exportExcel()">📊 ดาวน์โหลดข้อมูล Excel</button>
+        <button class="btn btn-secondary" onclick="location.reload()" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.4);color:#fff;">ทำแบบสำรวจใหม่</button>
+      </div>
+      <div id="submitStatusMsg" style="margin-top:18px;font-size:0.92rem;min-height:24px;"></div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <h3 style="color:var(--primary-dark);margin-bottom:10px;font-size:1rem;">📁 ข้อมูลใน Session นี้ <span class="badge-count" id="responseCount">0 รายการ</span></h3>
+      <p style="font-size:0.88rem;color:var(--gray-500);margin-bottom:6px;">ข้อมูลทุกรายการจะถูกส่งไปยัง <strong>Google Sheets</strong> โดยอัตโนมัติ<br>หากต้องการ Export เป็น Excel สำรองจาก session นี้ กดปุ่มด้านล่างได้เลย</p>
+      <div style="background:var(--primary-light);border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:0.83rem;color:var(--primary-dark);">
+        💡 <strong>ข้อมูลหลัก</strong> อยู่ที่ Google Sheets ซึ่งรวมคำตอบจากทุกคนไว้ที่เดียว<br>
+        ปุ่ม Export ด้านล่างนี้ดาวน์โหลดเฉพาะรายการที่ตอบในเบราว์เซอร์นี้เท่านั้น
+      </div>
+      <button class="btn btn-export" onclick="exportExcel()">📊 Export Session นี้เป็น Excel (.xlsx)</button>
+    </div>
+  </div>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- Submission status overlay -->
+<div id="submitOverlay" style="display:none;position:fixed;inset:0;background:rgba(15,30,60,0.72);z-index:999;align-items:center;justify-content:center;flex-direction:column;gap:18px;">
+  <div style="background:#fff;border-radius:18px;padding:40px 48px;text-align:center;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+    <div id="overlaySpinner" style="font-size:2.8rem;margin-bottom:14px;">⏳</div>
+    <div id="overlayTitle" style="font-size:1.15rem;font-weight:700;color:#1a5fa8;margin-bottom:8px;">กำลังส่งข้อมูล...</div>
+    <div id="overlayMsg" style="font-size:0.88rem;color:#64748b;line-height:1.6;">กรุณารอสักครู่ ระบบกำลังบันทึกข้อมูลของท่านลง Google Sheets</div>
+  </div>
+</div>
+
+<script>
+// *** วาง Web App URL ที่ได้จาก Google Apps Script Deploy ตรงนี้ ***
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwiXSqyrxIjWFHU-NTs_7WSjcBb4BWKAC_6ZNYq_aCEYUcc1IZ4RhfW-65L2N5B1RH5/exec';
+
+// ===== DATA =====
+const sectionAQuestions = [
+  "1. ในหน่วยงานนี้ พวกเราทำงานร่วมกันเป็นทีมอย่างมีประสิทธิภาพ",
+  "2. ในหน่วยงานนี้ เรามีกำลังคนเพียงพอที่จะรองรับปริมาณงานของหน่วยงาน",
+  "3. เจ้าหน้าที่ในหน่วยงานนี้มีชั่วโมงทำงานมากเกินกว่าที่จะให้การดูแลผู้ป่วยได้ดีที่สุด",
+  "4. หน่วยงานนี้มีการทบทวนกระบวนการทำงานอย่างสม่ำเสมอ และค้นหาโอกาสในการพัฒนาเพื่อความปลอดภัยสำหรับผู้ป่วย",
+  "5. หน่วยงานนี้มีเจ้าหน้าที่จากภายนอก ผู้ไม่เกี่ยวข้อง หรือเจ้าหน้าที่ PRN มากเกินไป",
+  "6. ในหน่วยงานนี้ เจ้าหน้าที่รู้สึกว่าความผิดพลาดของตนจะถูกนำมาลงโทษ (held against them)",
+  "7. เมื่อมีการรายงานเหตุการณ์ จะเกิดความรู้สึกว่าสิ่งที่ถูกรายงานคือตัวบุคคล ไม่ใช่ปัญหา",
+  "8. ในช่วงเวลาที่ยุ่ง เจ้าหน้าที่ในหน่วยงานจะให้ความช่วยเหลือซึ่งกันและกัน",
+  "9. เจ้าหน้าที่ในหน่วยงานมีปัญหาเรื่องพฤติกรรมการทำงานที่ไม่เหมาะสม",
+  "10. เมื่อเจ้าหน้าที่ในแผนกปฏิบัติงานผิดพลาด หน่วยงานนี้จะนำข้อมูลที่เกิดขึ้นมาเรียนรู้ร่วมกันมากกว่าที่จะกล่าวโทษที่ตัวบุคคล",
+  "11. หน่วยงานนี้มีการทำงานที่เร่งรีบจะทำให้เกิดผลเสียต่อความปลอดภัยของผู้ป่วย",
+  "12. หน่วยงานนี้ มีการประเมินผลการดำเนินงานเพื่อนำมาใช้ในการปรับปรุงความปลอดภัยของผู้ป่วย",
+  "13. หน่วยงานนี้ ขาดการสนับสนุนพนักงานให้เพียงพอในการป้องกันความผิดพลาดด้านความปลอดภัยของผู้ป่วย",
+  "14. หน่วยงานนี้ปล่อยให้ปัญหาด้านความปลอดภัยของผู้ป่วยเกิดขึ้นซ้ำในเรื่องเดิม"
+];
+
+const sectionBQuestions = [
+  "1. หัวหน้างาน, ผู้จัดการ หรือทีมนำทางคลินิกจะพิจารณาข้อเสนอแนะของเจ้าหน้าที่เพื่อปรับปรุงความปลอดภัยสำหรับผู้ป่วยอย่างจริงจัง",
+  "2. เมื่อไรก็ตามที่มีภาวะกดดัน หัวหน้างาน, ผู้จัดการ หรือทีมนำทางคลินิกจะขอให้เราทำงานเร็วขึ้น แม้ว่าอาจจะเกิดการทำงานที่ลัดขั้นตอน (shortcuts) และอาจส่งผลให้มีความเสี่ยงเพิ่มขึ้น",
+  "3. หัวหน้างาน, ผู้จัดการ หรือทีมนำทางคลินิกให้ความสำคัญกับการดำเนินการเพื่อแก้ไขปัญหาที่เกี่ยวข้องกับความปลอดภัยสำหรับผู้ป่วย"
+];
+
+const sectionCQuestions = [
+  "1. พวกเราได้รับการบอกเล่าข้อมูลเกี่ยวกับความผิดพลั้ง (errors) ซึ่งเกิดขึ้นในหน่วยงานนี้",
+  "2. เมื่อเกิดข้อผิดพลาดขึ้นในหน่วยงานนี้ พวกเราจะช่วยกันหารือแนวทาง/วิธีการป้องกัน เพื่อไม่ให้เกิดเหตุการณ์ซ้ำ",
+  "3. ในหน่วยงานนี้ พวกเราจะได้รับการสื่อสารถึงการเปลี่ยนแปลงที่เกิดจากฐานข้อมูลของการรายงานเหตุการณ์",
+  "4. ในหน่วยงานนี้ เจ้าหน้าที่สามารถให้ข้อคิดเห็นหรือข้อเสนอแนะเมื่อพบเห็นบางสิ่งบางอย่างที่อาจจะมีผลด้านลบต่อการดูแลผู้ป่วย",
+  "5. ในหน่วยงานนี้ เมื่อเจ้าหน้าที่พบเห็นบางสิ่งบางอย่างที่ไม่ปลอดภัยสำหรับผู้ป่วย เจ้าหน้าที่กล้าที่จะเล่า/เปิดเผยกับหัวหน้า/ผู้ที่มีอำนาจเหนือกว่า",
+  "6. ในหน่วยงานนี้ หัวหน้า/ผู้มีอำนาจเหนือกว่า รับฟังสิ่งที่เจ้าหน้าที่เล่า/เปิดเผยเกี่ยวกับประเด็นความปลอดภัยของผู้ป่วย",
+  "7. ในหน่วยงานนี้ เจ้าหน้าที่ไม่กล้าซักถามเมื่อเห็นว่าบางสิ่งบางอย่างไม่ถูกต้อง"
+];
+
+const sectionD12Questions = [
+  "1. มีการรายงานเหตุการณ์บ่อยเพียงใด กรณีมีการกระทำผิดพลาด (mistake) เกิดขึ้น แต่ได้รับการตรวจพบและแก้ไขก่อนที่จะมีผลต่อผู้ป่วย",
+  "2. มีการรายงานเหตุการณ์บ่อยเพียงใด ในกรณีมีการกระทำผิดพลาด (mistake) เกิดขึ้น และอาจจะมีโอกาสเกิดอันตรายต่อผู้ป่วย/ระบบงาน แต่ไม่เกิด"
+];
+
+const sectionFQuestions = [
+  "1. ผู้บริหารโรงพยาบาลให้ความสำคัญสูงสุดกับเรื่องความปลอดภัยสำหรับผู้ป่วย",
+  "2. ผู้บริหารโรงพยาบาลมีการจัดสรรทรัพยากรต่างๆ อย่างเพียงพอ เพื่อใช้ในการปรับปรุงเรื่องความปลอดภัยสำหรับผู้ป่วย",
+  "3. ผู้บริหารโรงพยาบาลจะให้ความสนใจเรื่องความปลอดภัยสำหรับผู้ป่วยเมื่อเกิดเหตุการณ์ไม่พึงประสงค์เท่านั้น",
+  "4. เมื่อมีการย้ายผู้ป่วยจากหน่วยงานหนึ่งไปยังหน่วยงานอื่นๆ มักเกิดการสูญหายของข้อมูลที่มีความสำคัญ",
+  "5. ระหว่างการเปลี่ยนเวร มักเกิดการสูญหายหรือไม่มีการสื่อสารข้อมูลสำคัญในการดูแลผู้ป่วย",
+  "6. ระหว่างการเปลี่ยนเวร เจ้าหน้าที่ให้ความใส่ใจกับการแลกเปลี่ยนข้อมูลสำคัญที่ใช้ในการดูแลผู้ป่วย"
+];
+
+const agreeOpts = ['ไม่เห็นด้วยอย่างยิ่ง','ไม่เห็นด้วย','ไม่แน่ใจ','เห็นด้วย','เห็นด้วยอย่างยิ่ง','ไม่เกี่ยวข้อง/ไม่ทราบ'];
+const freqOpts  = ['ไม่เคย','นานๆ ครั้ง','บางครั้ง','เป็นส่วนใหญ่','บ่อยครั้ง','ไม่เกี่ยวข้อง/ไม่ทราบ'];
+
+// ===== IN-MEMORY STORAGE =====
+let allResponses = [];
+let currentStep = 0;
+const TOTAL_STEPS = 10;
+
+// ===== BUILD LIKERT TABLES =====
+function buildLikert(tbodyId, questions, prefix, opts) {
+  const tbody = document.getElementById(tbodyId);
+  tbody.innerHTML = '';
+  questions.forEach((q, i) => {
+    const num = i + 1;
+    const name = `${prefix}${num}`;
+    const tr = document.createElement('tr');
+    let cells = `<td>${q}</td>`;
+    opts.forEach(opt => {
+      cells += `<td><input type="radio" name="${name}" value="${opt}" onchange="onLikertChange(this)"></td>`;
+    });
+    tr.innerHTML = cells;
+    tr.dataset.name = name;
+    tbody.appendChild(tr);
+  });
+}
+
+function onLikertChange(el) {
+  const row = el.closest('tr');
+  if (row) row.classList.remove('invalid-row');
+}
+
+buildLikert('tbodyA', sectionAQuestions, 'A', agreeOpts);
+buildLikert('tbodyB', sectionBQuestions, 'B', agreeOpts);
+buildLikert('tbodyC', sectionCQuestions, 'C', freqOpts);
+buildLikert('tbodyD12', sectionD12Questions, 'D', freqOpts);
+buildLikert('tbodyF', sectionFQuestions, 'F', agreeOpts);
+
+// D3 click handler
+document.querySelectorAll('#d3options .d3-option').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('#d3options .d3-option').forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('err-D3').style.display = 'none';
+  });
+});
+
+// Radio option visual highlight
+document.querySelectorAll('.radio-option input[type="radio"]').forEach(inp => {
+  inp.addEventListener('change', () => {
+    const group = inp.closest('.radio-group') || inp.closest('.field-group');
+    if (group) group.querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected'));
+    inp.closest('.radio-option').classList.add('selected');
+  });
+});
+
+// Rating cards
+function selectRating(el, name, val) {
+  document.querySelectorAll('#ratingE .rating-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('err-secE').style.display = 'none';
+}
+
+// ===== PROGRESS =====
+function updateProgress() {
+  const pct = currentStep === 0 ? 0 : Math.round((currentStep / TOTAL_STEPS) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+  if (currentStep === 0) {
+    document.getElementById('stepLabel').textContent = 'ยินดีต้อนรับ';
+  } else if (currentStep > TOTAL_STEPS) {
+    document.getElementById('stepLabel').textContent = 'เสร็จสมบูรณ์ ✓';
+  } else {
+    document.getElementById('stepLabel').textContent = `ขั้นตอน ${currentStep} จาก ${TOTAL_STEPS}`;
+  }
+}
+
+// ===== NAVIGATION =====
+function showStep(n) {
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('step-' + n).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  updateProgress();
+}
+
+function goNext() {
+  if (!validateStep(currentStep)) return;
+  currentStep++;
+  showStep(currentStep);
+}
+
+function goPrev() {
+  if (currentStep > 0) { currentStep--; showStep(currentStep); }
+}
+
+// ===== VALIDATION =====
+function validateStep(step) {
+  if (step === 1) {
+    let ok = true;
+    const eid = document.getElementById('employee-id').value.trim();
+    if (!eid) { showErr('err-employee'); document.getElementById('employee-id').classList.add('invalid'); ok = false; } else hideErr('err-employee');
+    if (!getRadio('hospital')) { showErr('err-hospital'); ok = false; } else hideErr('err-hospital');
+    return ok;
+  }
+  if (step === 2) {
+    if (!getRadio('job_position')) { showErr('err-job'); return false; } hideErr('err-job'); return true;
+  }
+  if (step === 3) {
+    if (!getRadio('work_area')) { showErr('err-area'); return false; } hideErr('err-area'); return true;
+  }
+  if (step === 4) return validateLikert('tbodyA', 14, 'err-secA');
+  if (step === 5) return validateLikert('tbodyB', 3, 'err-secB');
+  if (step === 6) return validateLikert('tbodyC', 7, 'err-secC');
+  if (step === 7) {
+    const d12ok = validateLikert('tbodyD12', 2, 'err-secD');
+    const d3ok  = !!getRadio('D3');
+    if (!d3ok) showErr('err-D3'); else hideErr('err-D3');
+    return d12ok && d3ok;
+  }
+  if (step === 8) {
+    if (!getRadio('E1')) { showErr('err-secE'); return false; } hideErr('err-secE'); return true;
+  }
+  if (step === 9) return validateLikert('tbodyF', 6, 'err-secF');
+  if (step === 10) {
+    let ok = true;
+    ['G1','G2','G3','G4'].forEach(g => {
+      if (!getRadio(g)) { showErr('err-'+g); ok=false; } else hideErr('err-'+g);
+    });
+    return ok;
+  }
+  return true;
+}
+
+function validateLikert(tbodyId, count, errId) {
+  const tbody = document.getElementById(tbodyId);
+  let ok = true;
+  for (let i = 1; i <= count; i++) {
+    const row = tbody.querySelector(`tr[data-name]`);
+  }
+  const rows = tbody.querySelectorAll('tr');
+  rows.forEach(row => {
+    const name = row.dataset.name;
+    if (name && !getRadio(name)) {
+      row.classList.add('invalid-row');
+      ok = false;
+    }
+  });
+  if (!ok) { showErr(errId); } else hideErr(errId);
+  return ok;
+}
+
+function getRadio(name) {
+  const sel = document.querySelector(`input[name="${name}"]:checked`);
+  return sel ? sel.value : null;
+}
+function showErr(id) { const e = document.getElementById(id); if(e) e.style.display='block'; }
+function hideErr(id) { const e = document.getElementById(id); if(e) e.style.display='none'; }
+
+// ===== SUBMIT =====
+function buildResponseRow() {
+  const ts = new Date().toLocaleString('th-TH', {timeZone:'Asia/Bangkok'});
+  const row = {
+    Timestamp: ts,
+    Employee_ID: document.getElementById('employee-id').value.trim(),
+    Hospital: getRadio('hospital') || '',
+    Job_Position: getRadio('job_position') || '',
+    Work_Area: getRadio('work_area') || '',
+  };
+  for (let i=1;i<=14;i++) row[`A${i}`] = getRadio(`A${i}`) || '';
+  for (let i=1;i<=3;i++)  row[`B${i}`] = getRadio(`B${i}`) || '';
+  for (let i=1;i<=7;i++)  row[`C${i}`] = getRadio(`C${i}`) || '';
+  for (let i=1;i<=2;i++)  row[`D${i}`] = getRadio(`D${i}`) || '';
+  row['D3'] = getRadio('D3') || '';
+  row['E1'] = getRadio('E1') || '';
+  for (let i=1;i<=6;i++)  row[`F${i}`] = getRadio(`F${i}`) || '';
+  row['G1'] = getRadio('G1') || '';
+  row['G2'] = getRadio('G2') || '';
+  row['G3'] = getRadio('G3') || '';
+  row['G4'] = getRadio('G4') || '';
+  row['H_Comment'] = document.getElementById('H_comment').value.trim();
+  return row;
+}
+
+function showOverlay(spinner, title, msg) {
+  const ov = document.getElementById('submitOverlay');
+  ov.style.display = 'flex';
+  document.getElementById('overlaySpinner').textContent = spinner;
+  document.getElementById('overlayTitle').textContent   = title;
+  document.getElementById('overlayMsg').textContent     = msg;
+}
+function hideOverlay() { document.getElementById('submitOverlay').style.display = 'none'; }
+
+async function submitSurvey() {
+  if (!validateStep(10)) return;
+  const row = buildResponseRow();
+
+  // Check if URL is configured
+  const urlConfigured = APPS_SCRIPT_URL && APPS_SCRIPT_URL !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+  if (urlConfigured) {
+    // --- Send to Google Sheets via Apps Script ---
+    showOverlay('⏳', 'กำลังส่งข้อมูล...', 'กรุณารอสักครู่ ระบบกำลังบันทึกข้อมูลของท่านลง Google Sheets');
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(row)
+      });
+      // no-cors mode: ถ้าไม่ throw = ส่งสำเร็จ
+      hideOverlay();
+      allResponses.push(row);
+      document.getElementById('responseCount').textContent = allResponses.length + ' รายการ';
+      currentStep = 11;
+      showStep(11);
+      document.getElementById('submitStatusMsg').innerHTML =
+        '<span style="color:#2e8b57;font-weight:600;">✅ บันทึกลง Google Sheets สำเร็จ</span>';
+    } catch (err) {
+      hideOverlay();
+      // Fallback: save locally even if network fails
+      allResponses.push(row);
+      document.getElementById('responseCount').textContent = allResponses.length + ' รายการ';
+      currentStep = 11;
+      showStep(11);
+      document.getElementById('submitStatusMsg').innerHTML =
+        '<span style="color:#c0392b;font-weight:600;">⚠️ ไม่สามารถเชื่อมต่อ Google Sheets – ข้อมูลบันทึกไว้ใน session นี้แล้ว กรุณา Export Excel</span>';
+    }
+  } else {
+    // --- Fallback: local session storage only (URL not set yet) ---
+    allResponses.push(row);
+    document.getElementById('responseCount').textContent = allResponses.length + ' รายการ';
+    currentStep = 11;
+    showStep(11);
+    document.getElementById('submitStatusMsg').innerHTML =
+      '<span style="color:#e67e22;font-weight:600;">⚠️ ยังไม่ได้ตั้งค่า Google Sheets URL – ข้อมูลบันทึกไว้ใน session นี้เท่านั้น</span>';
+  }
+}
+
+// ===== EXPORT EXCEL =====
+function exportExcel() {
+  const pwd = prompt('กรุณาใส่รหัสเพื่อ Download ข้อมูล:');
+  if (pwd === null) return; // cancelled
+  if (pwd !== '760003') {
+    alert('รหัสไม่ถูกต้อง กรุณาติดต่อผู้ดูแลระบบ');
+    return;
+  }
+  if (allResponses.length === 0) {
+    alert('ยังไม่มีข้อมูลผู้ตอบแบบสำรวจในเซสชันนี้');
+    return;
+  }
+  const ws = XLSX.utils.json_to_sheet(allResponses);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Survey_Responses');
+  // Column widths
+  ws['!cols'] = [
+    {wch:22},{wch:15},{wch:8},{wch:40},{wch:40},
+    ...Array(14).fill({wch:18}), // A1-A14
+    ...Array(3).fill({wch:18}),  // B1-B3
+    ...Array(7).fill({wch:18}),  // C1-C7
+    ...Array(3).fill({wch:18}),  // D1-D3
+    {wch:14},{wch:18},           // E1, F cols...
+    ...Array(6).fill({wch:18}),
+    ...Array(4).fill({wch:14}),
+    {wch:50}
+  ];
+  XLSX.writeFile(wb, 'Hospital_Patient_Safety_Survey_Responses.xlsx');
+}
+
+// Init
+showStep(0);
+</script>
+</body>
+</html>
